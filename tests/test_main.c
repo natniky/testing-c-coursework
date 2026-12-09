@@ -379,6 +379,15 @@ static void test_repository_load_empty(void) {
     MT_ASSERT_INT_EQ(US_ERR_IO, rc);
 }
 
+static void test_repository_save_failure(void) {
+    us_repository_t repo = {0};
+
+    us_repository_init(&repo);
+
+    MT_ASSERT_INT_EQ(US_ERR_IO,
+        us_repository_save(&repo, "/dev/full"));
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -404,5 +413,6 @@ int main(void) {
     MT_RUN(test_repository_capacity);
     MT_RUN(test_repository_search_capacity);
     MT_RUN(test_repository_load_empty);
+    MT_RUN(test_repository_save_failure);
     return MT_RESULT();
 }

@@ -63,8 +63,13 @@ int us_repository_save(const us_repository_t *repo, const char *path) {
     if (!file) {
         return US_ERR_IO;
     }
-    fwrite(repo, sizeof(*repo), 1, file);
-    fclose(file);
+    if (fwrite(repo, sizeof(*repo), 1, file) != 1) {
+        fclose(file);
+        return US_ERR_IO;
+    }
+    if (fclose(file) != 0) {
+        return US_ERR_IO;
+    }
     return US_OK;
 }
 
