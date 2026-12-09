@@ -1,0 +1,32 @@
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:208: assertion failed: (long long)(US_ERR_ARGUMENT) == (long long)(us_calculate_total(&cart, ((void *)0), 0, -1000, &price))
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:224: assertion failed: (long long)(1000) == (long long)(price.discount)
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:239: assertion failed: (long long)(300) == (long long)(price.discount)
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:255: assertion failed: (long long)(190) == (long long)(price.tax)
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:271: assertion failed: (long long)(0) == (long long)(price.shipping)
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:286: assertion failed: (long long)(2900) == (long long)(price.discount)
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:302: assertion failed: (long long)(11) == (long long)(price.tax)
+[PASS] test_product_regular_initialization
+[PASS] test_regular_cart_subtotal
+[PASS] test_regular_total
+[PASS] test_product_negative_price
+[PASS] test_product_long_sku
+[PASS] test_product_long_name
+[PASS] test_product_sku_normalization
+[PASS] test_product_reserve_all_stock
+[PASS] test_product_release_negative_quantity
+[PASS] test_product_release_overflow
+[PASS] test_product_empty_sku
+[PASS] test_cart_add_repeated
+[PASS] test_cart_large_subtotal
+[PASS] test_cart_clear
+[PASS] test_cart_remove_missing
+[PASS] test_cart_remove_middle
+[PASS] test_cart_quantity_overflow
+[FAIL] test_pricing_negative_tax
+[FAIL] test_pricing_save10_boundary
+[FAIL] test_pricing_discount_limit
+[FAIL] test_pricing_tax_after_discount
+[FAIL] test_pricing_shipping_boundary
+[FAIL] test_pricing_vip_after_coupon
+[FAIL] test_pricing_rounding
+24 tests, 7 failures

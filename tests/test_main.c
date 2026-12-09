@@ -199,6 +199,109 @@ static void test_cart_quantity_overflow(void) {
     MT_ASSERT_INT_EQ(INT_MAX, cart.lines[0].quantity);
 }
 
+static void test_pricing_negative_tax(void) {
+    us_cart_t cart;
+    us_price_t price;
+
+    us_cart_init(&cart);
+
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT,
+        us_calculate_total(&cart, NULL, 0, -1000, &price));
+}
+
+static void test_pricing_save10_boundary(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_price_t price;
+
+    us_product_init(&product, "A", "A", 10000, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 1);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_calculate_total(&cart, "SAVE10", 0, 0, &price));
+
+    MT_ASSERT_INT_EQ(1000, price.discount);
+}
+
+static void test_pricing_discount_limit(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_price_t price;
+
+    us_product_init(&product, "A", "A", 300, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 1);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_calculate_total(&cart, "FIXED5", 0, 0, &price));
+
+    MT_ASSERT_INT_EQ(300, price.discount);
+    MT_ASSERT_INT_EQ(499, price.total);
+}
+
+static void test_pricing_tax_after_discount(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_price_t price;
+
+    us_product_init(&product, "A", "A", 1000, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 1);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_calculate_total(&cart, NULL, 1, 2000, &price));
+
+    MT_ASSERT_INT_EQ(190, price.tax);
+    MT_ASSERT_INT_EQ(1639, price.total);
+}
+
+static void test_pricing_shipping_boundary(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_price_t price;
+
+    us_product_init(&product, "A", "A", 5000, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 1);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_calculate_total(&cart, NULL, 0, 0, &price));
+
+    MT_ASSERT_INT_EQ(0, price.shipping);
+}
+
+static void test_pricing_vip_after_coupon(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_price_t price;
+
+    us_product_init(&product, "A", "A", 20000, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 1);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_calculate_total(&cart, "SAVE10", 1, 0, &price));
+
+    MT_ASSERT_INT_EQ(2900, price.discount);
+    MT_ASSERT_INT_EQ(17100, price.total);
+}
+
+static void test_pricing_rounding(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_price_t price;
+
+    us_product_init(&product, "A", "A", 105, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 1);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_calculate_total(&cart, NULL, 0, 1000, &price));
+
+    MT_ASSERT_INT_EQ(11, price.tax);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -217,5 +320,12 @@ int main(void) {
     MT_RUN(test_cart_remove_missing);
     MT_RUN(test_cart_remove_middle);
     MT_RUN(test_cart_quantity_overflow);
+    MT_RUN(test_pricing_negative_tax);
+    MT_RUN(test_pricing_save10_boundary);
+    MT_RUN(test_pricing_discount_limit);
+    MT_RUN(test_pricing_tax_after_discount);
+    MT_RUN(test_pricing_shipping_boundary);
+    MT_RUN(test_pricing_vip_after_coupon);
+    MT_RUN(test_pricing_rounding);
     return MT_RESULT();
 }
