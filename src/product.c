@@ -2,6 +2,7 @@
 
 #include <string.h>
 #include <limits.h>
+#include <ctype.h>
 
 int us_product_init(us_product_t *product, const char *sku,
                     const char *name, int64_t price_cents,
@@ -16,7 +17,26 @@ int us_product_init(us_product_t *product, const char *sku,
         return US_ERR_RANGE;
     }
 
-    strcpy(product->sku, sku);
+    while (isspace((unsigned char)*sku)) {
+        sku++;
+    }
+
+    size_t len = strlen(sku);
+
+    while (len > 0 && isspace((unsigned char)sku[len - 1])) {
+        len--;
+    }
+
+    if (len == 0) {
+        return US_ERR_ARGUMENT;
+    }
+
+    for (size_t i = 0; i < len; i++) {
+        product->sku[i] = (char)toupper((unsigned char)sku[i]);
+    }
+
+    product->sku[len] = '\0';
+
     strcpy(product->name, name);
     product->price_cents = price_cents;
     product->stock = stock;
