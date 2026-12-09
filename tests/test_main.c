@@ -82,6 +82,19 @@ static void test_product_long_sku(void) {
     MT_ASSERT_TRUE(result != US_OK);
 }
 
+static void test_product_long_name(void) {
+    us_product_t product;
+    char name[US_NAME_MAX + 1];
+
+    memset(name, 'A', US_NAME_MAX);
+    name[US_NAME_MAX] = '\0';
+
+    int result = us_product_init(&product, "A-1",
+                                 name, 2000, 5);
+
+    MT_ASSERT_TRUE(result != US_OK);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -91,5 +104,6 @@ int main(void) {
     MT_RUN(test_product_release_negative_quantity);
     MT_RUN(test_product_release_overflow);
     MT_RUN(test_product_long_sku);
+    MT_RUN(test_product_long_name);
     return MT_RESULT();
 }
