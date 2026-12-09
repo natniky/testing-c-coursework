@@ -109,6 +109,30 @@ static void test_cart_add_same_product(void) {
     MT_ASSERT_INT_EQ(5, cart.lines[0].quantity);
 }
 
+static void test_cart_capacity(void) {
+    us_cart_t cart;
+    us_product_t products[US_CART_MAX + 1];
+
+    us_cart_init(&cart);
+
+    for (int i = 0; i < US_CART_MAX + 1; i++) {
+        char sku[US_SKU_MAX];
+        snprintf(sku, sizeof(sku), "P%d", i);
+
+        us_product_init(&products[i], sku, "Product", 1000, 10);
+    }
+
+    for (int i = 0; i < US_CART_MAX; i++) {
+        MT_ASSERT_INT_EQ(US_OK,
+                         us_cart_add(&cart, &products[i], 1));
+    }
+
+    MT_ASSERT_TRUE(
+        us_cart_add(&cart, &products[US_CART_MAX], 1) != US_OK);
+
+    MT_ASSERT_INT_EQ(US_CART_MAX, cart.count);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -120,5 +144,6 @@ int main(void) {
     MT_RUN(test_product_long_sku);
     MT_RUN(test_product_long_name);
     MT_RUN(test_cart_add_same_product);
+    MT_RUN(test_cart_capacity);
     return MT_RESULT();
 }
