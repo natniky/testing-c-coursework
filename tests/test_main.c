@@ -262,6 +262,25 @@ static void test_pricing_negative_tax(void) {
                            &price) != US_OK);
 }
 
+static void test_pricing_tax_after_discount(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_price_t price;
+
+    us_product_init(&product, "A-1", "Keyboard", 10000, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 2);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_calculate_total(&cart, "SAVE10", 0, 2000,
+                           &price));
+
+    MT_ASSERT_INT_EQ(20000, price.subtotal);
+    MT_ASSERT_INT_EQ(2000, price.discount);
+    MT_ASSERT_INT_EQ(3600, price.tax);
+    MT_ASSERT_INT_EQ(21600, price.total);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -281,5 +300,6 @@ int main(void) {
     MT_RUN(test_order_reserve_rollback);
     MT_RUN(test_order_price_rollback);
     MT_RUN(test_pricing_negative_tax);
+    MT_RUN(test_pricing_tax_after_discount);
     return MT_RESULT();
 }
