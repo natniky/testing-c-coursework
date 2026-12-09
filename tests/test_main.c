@@ -42,10 +42,20 @@ static void test_product_negative_price(void) {
     MT_ASSERT_TRUE(result != US_OK);
 }
 
+static void test_product_reserve_all_stock(void) {
+    us_product_t product;
+
+    us_product_init(&product, "A-1", "Keyboard", 2000, 5);
+
+    MT_ASSERT_INT_EQ(US_OK, us_product_reserve(&product, 5));
+    MT_ASSERT_INT_EQ(0, product.stock);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
     MT_RUN(test_regular_total);
     MT_RUN(test_product_negative_price);
+    MT_RUN(test_product_reserve_all_stock);
     return MT_RESULT();
 }
