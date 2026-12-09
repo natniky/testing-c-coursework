@@ -2,6 +2,8 @@
 
 #include "unishop/order.h"
 #include "unishop/storage.h"
+#include <limits.h>
+#include <string.h>
 
 static void test_product_regular_initialization(void) {
     us_product_t product;
@@ -33,9 +35,83 @@ static void test_regular_total(void) {
     MT_ASSERT_INT_EQ(1699, price.total);
 }
 
+static void test_product_negative_price(void) {
+    us_product_t product;
+
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT,
+        us_product_init(&product, "A-1", "Keyboard", -100, 5));
+}
+
+static void test_product_long_sku(void) {
+    us_product_t product;
+
+    int result = us_product_init(
+        &product, "1234567890123456", "Keyboard", 2000, 5);
+
+    MT_ASSERT_TRUE(result != US_OK);
+}
+
+static void test_product_long_name(void) {
+    us_product_t product;
+    char name[US_NAME_MAX + 1];
+
+    memset(name, 'A', US_NAME_MAX);
+    name[US_NAME_MAX] = '\0';
+
+    MT_ASSERT_TRUE(
+        us_product_init(&product, "A-1", name, 2000, 5) != US_OK);
+}
+
+static void test_product_sku_normalization(void) {
+    us_product_t product;
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_product_init(&product, " a-1 ", "Keyboard", 2000, 5));
+
+    MT_ASSERT_STR_EQ("A-1", product.sku);
+}
+
+static void test_product_reserve_all_stock(void) {
+    us_product_t product;
+
+    us_product_init(&product, "A-1", "Keyboard", 2000, 5);
+
+    MT_ASSERT_INT_EQ(US_OK, us_product_reserve(&product, 5));
+    MT_ASSERT_INT_EQ(0, product.stock);
+}
+
+static void test_product_release_negative_quantity(void) {
+    us_product_t product;
+
+    us_product_init(&product, "A-1", "Keyboard", 2000, 5);
+
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT,
+        us_product_release(&product, -3));
+
+    MT_ASSERT_INT_EQ(5, product.stock);
+}
+
+static void test_product_release_overflow(void) {
+    us_product_t product;
+
+    us_product_init(&product, "A-1", "Keyboard", 2000, INT_MAX);
+
+    MT_ASSERT_INT_EQ(US_ERR_RANGE,
+        us_product_release(&product, 1));
+
+    MT_ASSERT_INT_EQ(INT_MAX, product.stock);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
     MT_RUN(test_regular_total);
+    MT_RUN(test_product_negative_price);
+    MT_RUN(test_product_long_sku);
+    MT_RUN(test_product_long_name);
+    MT_RUN(test_product_sku_normalization);
+    MT_RUN(test_product_reserve_all_stock);
+    MT_RUN(test_product_release_negative_quantity);
+    MT_RUN(test_product_release_overflow);
     return MT_RESULT();
 }

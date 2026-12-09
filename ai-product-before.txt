@@ -1,0 +1,18 @@
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:41: assertion failed: (long long)(US_ERR_ARGUMENT) == (long long)(us_product_init(&product, "A-1", "Keyboard", -100, 5))
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:51: assertion failed: result != US_OK
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:61: assertion failed: us_product_init(&product, "A-1", name, 2000, 5) != US_OK
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:71: assertion failed: strcmp(("A-1"), (product.sku)) == 0
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:79: assertion failed: (long long)(US_OK) == (long long)(us_product_reserve(&product, 5))
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:88: assertion failed: (long long)(US_ERR_ARGUMENT) == (long long)(us_product_release(&product, -3))
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:99: assertion failed: (long long)(US_ERR_RANGE) == (long long)(us_product_release(&product, 1))
+[PASS] test_product_regular_initialization
+[PASS] test_regular_cart_subtotal
+[PASS] test_regular_total
+[FAIL] test_product_negative_price
+[FAIL] test_product_long_sku
+[FAIL] test_product_long_name
+[FAIL] test_product_sku_normalization
+[FAIL] test_product_reserve_all_stock
+[FAIL] test_product_release_negative_quantity
+[FAIL] test_product_release_overflow
+10 tests, 7 failures
