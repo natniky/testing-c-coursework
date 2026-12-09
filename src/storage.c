@@ -75,17 +75,26 @@ int us_repository_save(const us_repository_t *repo, const char *path) {
 
 int us_repository_load(us_repository_t *repo, const char *path) {
     FILE *file;
+    us_repository_t temp;
+
     if (!repo || !path) {
         return US_ERR_ARGUMENT;
     }
+
     file = fopen(path, "rb");
+
     if (!file) {
         return US_ERR_IO;
     }
-    if (fread(repo, sizeof(*repo), 1, file) != 1) {
+
+    if (fread(&temp, sizeof(temp), 1, file) != 1) {
         fclose(file);
         return US_ERR_IO;
     }
+
     fclose(file);
+
+    *repo = temp;
+
     return US_OK;
 }

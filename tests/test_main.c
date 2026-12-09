@@ -442,6 +442,31 @@ static void test_parse_product_invalid_stock(void) {
             &product));
 }
 
+static void test_repository_load_preserve(void) {
+    us_repository_t repo = {0};
+    us_product_t product;
+    FILE *file;
+    int rc;
+
+    us_repository_init(&repo);
+
+    us_product_init(&product, "A-1", "Keyboard", 1000, 10);
+    us_repository_put(&repo, &product);
+
+    file = fopen("test_partial_repo.bin", "wb");
+    MT_ASSERT_TRUE(file != NULL);
+
+    fputc('X', file);
+    fclose(file);
+
+    rc = us_repository_load(&repo, "test_partial_repo.bin");
+    remove("test_partial_repo.bin");
+
+    MT_ASSERT_INT_EQ(US_ERR_IO, rc);
+    MT_ASSERT_INT_EQ(1, repo.count);
+    MT_ASSERT_STR_EQ("A-1", repo.products[0].sku);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -471,5 +496,6 @@ int main(void) {
     MT_RUN(test_export_csv_failure);
     MT_RUN(test_export_csv_comma);
     MT_RUN(test_parse_product_invalid_stock);
+    MT_RUN(test_repository_load_preserve);
     return MT_RESULT();
 }
