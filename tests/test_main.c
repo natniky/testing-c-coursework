@@ -281,6 +281,23 @@ static void test_pricing_tax_after_discount(void) {
     MT_ASSERT_INT_EQ(21600, price.total);
 }
 
+static void test_pricing_discount_limit(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_price_t price;
+
+    us_product_init(&product, "A-1", "Product", 200, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 1);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_calculate_total(&cart, "FIXED5", 0, 0,
+                           &price));
+
+    MT_ASSERT_INT_EQ(200, price.discount);
+    MT_ASSERT_INT_EQ(499, price.total);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -301,5 +318,6 @@ int main(void) {
     MT_RUN(test_order_price_rollback);
     MT_RUN(test_pricing_negative_tax);
     MT_RUN(test_pricing_tax_after_discount);
+    MT_RUN(test_pricing_discount_limit);
     return MT_RESULT();
 }
