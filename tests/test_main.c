@@ -248,6 +248,20 @@ static void test_order_price_rollback(void) {
     MT_ASSERT_INT_EQ(10, product.stock);
 }
 
+static void test_pricing_negative_tax(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_price_t price;
+
+    us_product_init(&product, "A-1", "Keyboard", 2000, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 2);
+
+    MT_ASSERT_TRUE(
+        us_calculate_total(&cart, NULL, 0, -1,
+                           &price) != US_OK);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -266,5 +280,6 @@ int main(void) {
     MT_RUN(test_order_cancel_twice);
     MT_RUN(test_order_reserve_rollback);
     MT_RUN(test_order_price_rollback);
+    MT_RUN(test_pricing_negative_tax);
     return MT_RESULT();
 }
