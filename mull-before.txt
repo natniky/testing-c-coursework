@@ -1,0 +1,1149 @@
+[info] Using config /home/student/coursework/testing-c-coursework/testing-c-coursework/mull.yml
+[info] Using cache: /tmp/mull/1c537c0eac7d690bc4cec3a2345d1498-fce909b970d8f3a592b4a3e5d4bab716.sqlite
+[info] Warm up run (threads: 1)
+
+       [################################] 1/1. Finished in 11ms
+[info] Applying file path filter (threads: 2)
+
+       [--------------------------------] 1/113. 1ms
+       [--------------------------------] 3/113. 1ms
+       [#-------------------------------] 4/113. 2ms
+       [#-------------------------------] 5/113. 2ms
+       [#-------------------------------] 6/113. 2ms
+       [#-------------------------------] 7/113. 4ms
+       [##------------------------------] 8/113. 4ms
+       [--------------------------------] 2/113. 1ms
+       [##------------------------------] 10/113. 4ms
+       [###-----------------------------] 11/113. 4ms
+       [###-----------------------------] 12/113. 4ms
+       [###-----------------------------] 13/113. 4ms
+       [##------------------------------] 9/113. 4ms
+       [####----------------------------] 15/113. 4ms
+       [###-----------------------------] 14/113. 4ms
+       [####----------------------------] 17/113. 4ms
+       [#####---------------------------] 18/113. 4ms
+       [#####---------------------------] 19/113. 4ms
+       [#####---------------------------] 20/113. 4ms
+       [#####---------------------------] 21/113. 4ms
+       [####----------------------------] 16/113. 4ms
+       [######--------------------------] 23/113. 5ms
+       [######--------------------------] 22/113. 5ms
+       [#######-------------------------] 25/113. 5ms
+       [#######-------------------------] 26/113. 5ms
+       [######--------------------------] 24/113. 5ms
+       [#######-------------------------] 28/113. 5ms
+       [########------------------------] 29/113. 5ms
+       [########------------------------] 30/113. 5ms
+       [########------------------------] 31/113. 5ms
+       [#######-------------------------] 27/113. 5ms
+       [#########-----------------------] 33/113. 5ms
+       [#########-----------------------] 34/113. 5ms
+       [#########-----------------------] 35/113. 5ms
+       [##########----------------------] 36/113. 5ms
+       [##########----------------------] 37/113. 5ms
+       [##########----------------------] 38/113. 5ms
+       [###########---------------------] 39/113. 5ms
+       [###########---------------------] 40/113. 5ms
+       [###########---------------------] 41/113. 5ms
+       [###########---------------------] 42/113. 5ms
+       [############--------------------] 43/113. 5ms
+       [############--------------------] 44/113. 5ms
+       [############--------------------] 45/113. 5ms
+       [#########-----------------------] 32/113. 5ms
+       [#############-------------------] 47/113. 5ms
+       [#############-------------------] 48/113. 5ms
+       [#############-------------------] 49/113. 5ms
+       [##############------------------] 50/113. 6ms
+       [##############------------------] 51/113. 6ms
+       [##############------------------] 52/113. 6ms
+       [###############-----------------] 53/113. 6ms
+       [#############-------------------] 46/113. 5ms
+       [###############-----------------] 55/113. 6ms
+       [###############-----------------] 56/113. 6ms
+       [################----------------] 57/113. 6ms
+       [################----------------] 58/113. 6ms
+       [################----------------] 59/113. 6ms
+       [################----------------] 60/113. 6ms
+       [#################---------------] 61/113. 6ms
+       [#################---------------] 62/113. 6ms
+       [#################---------------] 63/113. 6ms
+       [##################--------------] 64/113. 6ms
+       [##################--------------] 65/113. 6ms
+       [##################--------------] 66/113. 6ms
+       [##################--------------] 67/113. 6ms
+       [###############-----------------] 54/113. 6ms
+       [###################-------------] 69/113. 6ms
+       [###################-------------] 70/113. 6ms
+       [####################------------] 71/113. 6ms
+       [####################------------] 72/113. 6ms
+       [####################------------] 73/113. 6ms
+       [###################-------------] 68/113. 6ms
+       [#####################-----------] 75/113. 6ms
+       [#####################-----------] 76/113. 7ms
+       [#####################-----------] 77/113. 7ms
+       [######################----------] 78/113. 7ms
+       [####################------------] 74/113. 6ms
+       [######################----------] 80/113. 7ms
+       [######################----------] 81/113. 7ms
+       [#######################---------] 82/113. 7ms
+       [#######################---------] 83/113. 7ms
+       [#######################---------] 84/113. 7ms
+       [######################----------] 79/113. 7ms
+       [########################--------] 86/113. 7ms
+       [########################--------] 85/113. 7ms
+       [########################--------] 88/113. 8ms
+       [#########################-------] 89/113. 8ms
+       [#########################-------] 90/113. 8ms
+       [#########################-------] 91/113. 8ms
+       [##########################------] 92/113. 8ms
+       [##########################------] 93/113. 8ms
+       [##########################------] 94/113. 8ms
+       [########################--------] 87/113. 7ms
+       [###########################-----] 96/113. 8ms
+       [###########################-----] 97/113. 8ms
+       [###########################-----] 98/113. 8ms
+       [############################----] 99/113. 8ms
+       [############################----] 100/113. 8ms
+       [############################----] 101/113. 8ms
+       [############################----] 102/113. 8ms
+       [##########################------] 95/113. 8ms
+       [#############################---] 103/113. 8ms
+       [#############################---] 104/113. 8ms
+       [#############################---] 105/113. 8ms
+       [##############################--] 106/113. 8ms
+       [##############################--] 107/113. 8ms
+       [##############################--] 108/113. 8ms
+       [##############################--] 109/113. 8ms
+       [###############################-] 110/113. 9ms
+       [###############################-] 111/113. 9ms
+       [###############################-] 112/113. 9ms
+       [################################] 113/113. 9ms
+       [################################] 113/113. Finished in 9ms
+[info] Baseline run (threads: 1)
+
+       [################################] 1/1. Finished in 8ms
+[info] Running mutants (threads: 2)
+
+       [--------------------------------] 1/113. 11ms
+       [--------------------------------] 2/113. 15ms
+       [--------------------------------] 3/113. 25ms
+       [#-------------------------------] 4/113. 36ms
+       [#-------------------------------] 5/113. 53ms
+       [#-------------------------------] 6/113. 75ms
+       [#-------------------------------] 7/113. 99ms
+       [##------------------------------] 8/113. 108ms
+       [##------------------------------] 9/113. 117ms
+       [##------------------------------] 10/113. 126ms
+       [###-----------------------------] 11/113. 159ms
+       [###-----------------------------] 12/113. 189ms
+       [###-----------------------------] 13/113. 211ms
+       [###-----------------------------] 14/113. 225ms
+       [####----------------------------] 15/113. 228ms
+       [####----------------------------] 16/113. 273ms
+       [####----------------------------] 17/113. 284ms
+       [#####---------------------------] 18/113. 295ms
+       [#####---------------------------] 19/113. 323ms
+       [#####---------------------------] 20/113. 326ms
+       [#####---------------------------] 21/113. 378ms
+       [######--------------------------] 22/113. 383ms
+       [######--------------------------] 24/113. 436ms
+       [######--------------------------] 23/113. 433ms
+       [#######-------------------------] 25/113. 476ms
+       [#######-------------------------] 26/113. 544ms
+       [#######-------------------------] 27/113. 551ms
+       [#######-------------------------] 28/113. 609ms
+       [########------------------------] 29/113. 614ms
+       [########------------------------] 30/113. 714ms
+       [########------------------------] 31/113. 765ms
+       [#########-----------------------] 32/113. 793ms
+       [#########-----------------------] 33/113. 914ms
+       [#########-----------------------] 34/113. 920ms
+       [#########-----------------------] 35/113. 1.00s
+       [##########----------------------] 36/113. 1.05s
+       [##########----------------------] 37/113. 1.07s
+       [##########----------------------] 38/113. 1.14s
+       [###########---------------------] 39/113. 1.14s
+       [###########---------------------] 40/113. 1.26s
+       [###########---------------------] 41/113. 1.30s
+       [###########---------------------] 42/113. 1.35s
+       [############--------------------] 43/113. 1.36s
+       [############--------------------] 44/113. 1.40s
+       [############--------------------] 45/113. 1.42s
+       [#############-------------------] 46/113. 1.45s
+       [#############-------------------] 47/113. 1.52s
+       [#############-------------------] 48/113. 1.53s
+       [#############-------------------] 49/113. 1.54s
+       [##############------------------] 50/113. 1.56s
+       [##############------------------] 51/113. 1.57s
+       [##############------------------] 52/113. 1.60s
+       [###############-----------------] 53/113. 1.61s
+       [###############-----------------] 54/113. 1.62s
+       [###############-----------------] 55/113. 1.62s
+       [###############-----------------] 56/113. 1.63s
+       [################----------------] 57/113. 1.64s
+       [################----------------] 58/113. 1.67s
+       [################----------------] 59/113. 1.67s
+       [################----------------] 60/113. 1.70s
+       [#################---------------] 61/113. 1.71s
+       [#################---------------] 62/113. 1.72s
+       [#################---------------] 63/113. 1.74s
+       [##################--------------] 64/113. 1.75s
+       [##################--------------] 65/113. 1.76s
+       [##################--------------] 66/113. 1.78s
+       [##################--------------] 67/113. 1.80s
+       [###################-------------] 68/113. 1.81s
+       [###################-------------] 69/113. 1.84s
+       [###################-------------] 70/113. 1.85s
+       [####################------------] 71/113. 1.87s
+       [####################------------] 72/113. 1.89s
+       [####################------------] 73/113. 1.92s
+       [####################------------] 74/113. 1.92s
+       [#####################-----------] 75/113. 1.94s
+       [#####################-----------] 76/113. 1.94s
+       [#####################-----------] 77/113. 1.97s
+       [######################----------] 78/113. 1.97s
+       [######################----------] 79/113. 1.99s
+       [######################----------] 80/113. 2.02s
+       [######################----------] 81/113. 2.04s
+       [#######################---------] 82/113. 2.07s
+       [#######################---------] 83/113. 2.08s
+       [#######################---------] 84/113. 2.09s
+       [########################--------] 85/113. 2.12s
+       [########################--------] 86/113. 2.14s
+       [########################--------] 87/113. 2.17s
+       [########################--------] 88/113. 2.21s
+       [#########################-------] 89/113. 2.24s
+       [#########################-------] 90/113. 2.27s
+       [#########################-------] 91/113. 2.28s
+       [##########################------] 92/113. 2.34s
+       [##########################------] 93/113. 2.37s
+       [##########################------] 94/113. 2.39s
+       [##########################------] 95/113. 2.44s
+       [###########################-----] 96/113. 2.47s
+       [###########################-----] 97/113. 2.49s
+       [###########################-----] 98/113. 2.50s
+       [############################----] 99/113. 2.53s
+       [############################----] 100/113. 2.57s
+       [############################----] 101/113. 2.58s
+       [############################----] 102/113. 2.63s
+       [#############################---] 103/113. 2.63s
+       [#############################---] 104/113. 2.69s
+       [#############################---] 105/113. 2.71s
+       [##############################--] 106/113. 2.73s
+       [##############################--] 107/113. 2.74s
+       [##############################--] 108/113. 2.78s
+       [##############################--] 109/113. 2.79s
+       [###############################-] 110/113. 2.79s
+       [###############################-] 111/113. 2.80s
+       [###############################-] 112/113. 2.80s
+       [################################] 113/113. 2.82s
+       [################################] 113/113. Finished in 2.82s
+[info] Killed mutants (79/113):
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:14:39: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    if (!cart || !product || quantity < 0) {
+                                      ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -14,1 +14,1 @@
+-    if (!cart || !product || quantity < 0) {
++    if (!cart || !product || quantity >= 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:17:19: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    for (i = 0; i < cart->count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -17,1 +17,1 @@
+-    for (i = 0; i < cart->count; ++i) {
++    for (i = 0; i >= cart->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:17:19: warning: Killed: Replaced < with <= [cxx_lt_to_le]
+    for (i = 0; i < cart->count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -17,1 +17,1 @@
+-    for (i = 0; i < cart->count; ++i) {
++    for (i = 0; i <= cart->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:18:63: warning: Killed: Replaced == with != [cxx_eq_to_ne]
+        if (strcmp(cart->lines[i].product->sku, product->sku) == 0) {
+                                                              ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -18,1 +18,1 @@
+-        if (strcmp(cart->lines[i].product->sku, product->sku) == 0) {
++        if (strcmp(cart->lines[i].product->sku, product->sku) != 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:19:26: warning: Killed: Replaced > with <= [cxx_gt_to_le]
+            if (quantity > INT_MAX - cart->lines[i].quantity) {
+                         ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -19,1 +19,1 @@
+-            if (quantity > INT_MAX - cart->lines[i].quantity) {
++            if (quantity <= INT_MAX - cart->lines[i].quantity) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:19:36: warning: Killed: Replaced - with + [cxx_sub_to_add]
+            if (quantity > INT_MAX - cart->lines[i].quantity) {
+                                   ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -19,1 +19,1 @@
+-            if (quantity > INT_MAX - cart->lines[i].quantity) {
++            if (quantity > INT_MAX + cart->lines[i].quantity) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:26:21: warning: Killed: Replaced >= with > [cxx_ge_to_gt]
+    if (cart->count >= US_CART_MAX) {
+                    ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -26,1 +26,1 @@
+-    if (cart->count >= US_CART_MAX) {
++    if (cart->count > US_CART_MAX) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:26:21: warning: Killed: Replaced >= with < [cxx_ge_to_lt]
+    if (cart->count >= US_CART_MAX) {
+                    ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -26,1 +26,1 @@
+-    if (cart->count >= US_CART_MAX) {
++    if (cart->count < US_CART_MAX) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:31:16: warning: Killed: Replaced ++ with -- [cxx_post_inc_to_post_dec]
+    cart->count++;
+               ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -31,1 +31,1 @@
+-    cart->count++;
++    cart->count--;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:57:19: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    for (i = 0; i < cart->count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -57,1 +57,1 @@
+-    for (i = 0; i < cart->count; ++i) {
++    for (i = 0; i >= cart->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:57:19: warning: Killed: Replaced < with <= [cxx_lt_to_le]
+    for (i = 0; i < cart->count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -57,1 +57,1 @@
+-    for (i = 0; i < cart->count; ++i) {
++    for (i = 0; i <= cart->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:57:34: warning: Killed: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+    for (i = 0; i < cart->count; ++i) {
+                                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -57,1 +57,1 @@
+-    for (i = 0; i < cart->count; ++i) {
++    for (i = 0; i < cart->count; --i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:58:60: warning: Killed: Replaced * with / [cxx_mul_to_div]
+        total += (int)(cart->lines[i].product->price_cents * cart->lines[i].quantity);
+                                                           ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -58,1 +58,1 @@
+-        total += (int)(cart->lines[i].product->price_cents * cart->lines[i].quantity);
++        total += (int)(cart->lines[i].product->price_cents / cart->lines[i].quantity);
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:9:34: warning: Killed: Replaced == with != [cxx_eq_to_ne]
+        return fputs(text, file) == EOF ? -1 : 0;
+                                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -9,1 +9,1 @@
+-        return fputs(text, file) == EOF ? -1 : 0;
++        return fputs(text, file) != EOF ? -1 : 0;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:12:26: warning: Killed: Replaced == with != [cxx_eq_to_ne]
+    if (fputc('"', file) == EOF) {
+                         ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -12,1 +12,1 @@
+-    if (fputc('"', file) == EOF) {
++    if (fputc('"', file) != EOF) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:17:19: warning: Killed: Replaced == with != [cxx_eq_to_ne]
+        if (*text == '"' && fputc('"', file) == EOF) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -17,1 +17,1 @@
+-        if (*text == '"' && fputc('"', file) == EOF) {
++        if (*text != '"' && fputc('"', file) == EOF) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:21:32: warning: Killed: Replaced == with != [cxx_eq_to_ne]
+        if (fputc(*text, file) == EOF) {
+                               ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -21,1 +21,1 @@
+-        if (fputc(*text, file) == EOF) {
++        if (fputc(*text, file) != EOF) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:28:29: warning: Killed: Replaced == with != [cxx_eq_to_ne]
+    return fputc('"', file) == EOF ? -1 : 0;
+                            ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -28,1 +28,1 @@
+-    return fputc('"', file) == EOF ? -1 : 0;
++    return fputc('"', file) != EOF ? -1 : 0;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:43:53: warning: Killed: Replaced == with != [cxx_eq_to_ne]
+    if (fputs("sku,name,price_cents,stock\n", file) == EOF) {
+                                                    ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -43,1 +43,1 @@
+-    if (fputs("sku,name,price_cents,stock\n", file) == EOF) {
++    if (fputs("sku,name,price_cents,stock\n", file) != EOF) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:48:19: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    for (i = 0; i < repo->count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -48,1 +48,1 @@
+-    for (i = 0; i < repo->count; ++i) {
++    for (i = 0; i >= repo->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:49:58: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+        if (write_csv_field(file, repo->products[i].sku) < 0 ||
+                                                         ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -49,1 +49,1 @@
+-        if (write_csv_field(file, repo->products[i].sku) < 0 ||
++        if (write_csv_field(file, repo->products[i].sku) >= 0 ||
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:49:58: warning: Killed: Replaced < with <= [cxx_lt_to_le]
+        if (write_csv_field(file, repo->products[i].sku) < 0 ||
+                                                         ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -49,1 +49,1 @@
+-        if (write_csv_field(file, repo->products[i].sku) < 0 ||
++        if (write_csv_field(file, repo->products[i].sku) <= 0 ||
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:50:30: warning: Killed: Replaced == with != [cxx_eq_to_ne]
+            fputc(',', file) == EOF ||
+                             ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -50,1 +50,1 @@
+-            fputc(',', file) == EOF ||
++            fputc(',', file) != EOF ||
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:51:59: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+            write_csv_field(file, repo->products[i].name) < 0 ||
+                                                          ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -51,1 +51,1 @@
+-            write_csv_field(file, repo->products[i].name) < 0 ||
++            write_csv_field(file, repo->products[i].name) >= 0 ||
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:51:59: warning: Killed: Replaced < with <= [cxx_lt_to_le]
+            write_csv_field(file, repo->products[i].name) < 0 ||
+                                                          ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -51,1 +51,1 @@
+-            write_csv_field(file, repo->products[i].name) < 0 ||
++            write_csv_field(file, repo->products[i].name) <= 0 ||
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:54:46: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+                    repo->products[i].stock) < 0) {
+                                             ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -54,1 +54,1 @@
+-                    repo->products[i].stock) < 0) {
++                    repo->products[i].stock) >= 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:60:22: warning: Killed: Replaced != with == [cxx_ne_to_eq]
+    if (fclose(file) != 0) {
+                     ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -60,1 +60,1 @@
+-    if (fclose(file) != 0) {
++    if (fclose(file) == 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:97:24: warning: Killed: Replaced != with == [cxx_ne_to_eq]
+        buffer[parsed] != '\0') {
+                       ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -97,1 +97,1 @@
+-        buffer[parsed] != '\0') {
++        buffer[parsed] == '\0') {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:12:19: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    for (i = 0; i < cart->count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -12,1 +12,1 @@
+-    for (i = 0; i < cart->count; ++i) {
++    for (i = 0; i >= cart->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:12:19: warning: Killed: Replaced < with <= [cxx_lt_to_le]
+    for (i = 0; i < cart->count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -12,1 +12,1 @@
+-    for (i = 0; i < cart->count; ++i) {
++    for (i = 0; i <= cart->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:12:34: warning: Killed: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+    for (i = 0; i < cart->count; ++i) {
+                                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -12,1 +12,1 @@
+-    for (i = 0; i < cart->count; ++i) {
++    for (i = 0; i < cart->count; --i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:14:16: warning: Killed: Replaced != with == [cxx_ne_to_eq]
+        if (rc != US_OK) {
+               ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -14,1 +14,1 @@
+-        if (rc != US_OK) {
++        if (rc == US_OK) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:15:20: warning: Killed: Replaced > with >= [cxx_gt_to_ge]
+          while (i > 0) {
+                   ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -15,1 +15,1 @@
+-          while (i > 0) {
++          while (i >= 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:15:20: warning: Killed: Replaced > with <= [cxx_gt_to_le]
+          while (i > 0) {
+                   ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -15,1 +15,1 @@
+-          while (i > 0) {
++          while (i <= 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:24:12: warning: Killed: Replaced != with == [cxx_ne_to_eq]
+    if (rc != US_OK) {
+           ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -24,1 +24,1 @@
+-    if (rc != US_OK) {
++    if (rc == US_OK) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:25:23: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+        for (i = 0; i < cart->count; ++i) {
+                      ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -25,1 +25,1 @@
+-        for (i = 0; i < cart->count; ++i) {
++        for (i = 0; i >= cart->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:43:23: warning: Killed: Replaced != with == [cxx_ne_to_eq]
+    if (order->status != US_ORDER_NEW) {
+                      ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -43,1 +43,1 @@
+-    if (order->status != US_ORDER_NEW) {
++    if (order->status == US_ORDER_NEW) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:51:33: warning: Killed: Replaced != with == [cxx_ne_to_eq]
+    if (!order || order->status != US_ORDER_PAID) {
+                                ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -51,1 +51,1 @@
+-    if (!order || order->status != US_ORDER_PAID) {
++    if (!order || order->status == US_ORDER_PAID) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:60:33: warning: Killed: Replaced != with == [cxx_ne_to_eq]
+    if (!order || order->status != US_ORDER_NEW) {
+                                ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -60,1 +60,1 @@
+-    if (!order || order->status != US_ORDER_NEW) {
++    if (!order || order->status == US_ORDER_NEW) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:63:19: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    for (i = 0; i < order->cart.count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -63,1 +63,1 @@
+-    for (i = 0; i < order->cart.count; ++i) {
++    for (i = 0; i >= order->cart.count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:8:43: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    if (!cart || !out || tax_basis_points < 0 || tax_basis_points > 10000) {
+                                          ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -8,1 +8,1 @@
+-    if (!cart || !out || tax_basis_points < 0 || tax_basis_points > 10000) {
++    if (!cart || !out || tax_basis_points >= 0 || tax_basis_points > 10000) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:8:43: warning: Killed: Replaced < with <= [cxx_lt_to_le]
+    if (!cart || !out || tax_basis_points < 0 || tax_basis_points > 10000) {
+                                          ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -8,1 +8,1 @@
+-    if (!cart || !out || tax_basis_points < 0 || tax_basis_points > 10000) {
++    if (!cart || !out || tax_basis_points <= 0 || tax_basis_points > 10000) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:8:67: warning: Killed: Replaced > with <= [cxx_gt_to_le]
+    if (!cart || !out || tax_basis_points < 0 || tax_basis_points > 10000) {
+                                                                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -8,1 +8,1 @@
+-    if (!cart || !out || tax_basis_points < 0 || tax_basis_points > 10000) {
++    if (!cart || !out || tax_basis_points < 0 || tax_basis_points <= 10000) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:13:44: warning: Killed: Replaced == with != [cxx_eq_to_ne]
+    if (coupon && strcmp(coupon, "SAVE10") == 0 && out->subtotal > 10000) {
+                                           ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -13,1 +13,1 @@
+-    if (coupon && strcmp(coupon, "SAVE10") == 0 && out->subtotal > 10000) {
++    if (coupon && strcmp(coupon, "SAVE10") != 0 && out->subtotal > 10000) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:13:66: warning: Killed: Replaced > with <= [cxx_gt_to_le]
+    if (coupon && strcmp(coupon, "SAVE10") == 0 && out->subtotal > 10000) {
+                                                                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -13,1 +13,1 @@
+-    if (coupon && strcmp(coupon, "SAVE10") == 0 && out->subtotal > 10000) {
++    if (coupon && strcmp(coupon, "SAVE10") == 0 && out->subtotal <= 10000) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:14:40: warning: Killed: Replaced / with * [cxx_div_to_mul]
+        out->discount += out->subtotal / 10;
+                                       ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -14,1 +14,1 @@
+-        out->discount += out->subtotal / 10;
++        out->discount += out->subtotal * 10;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:15:51: warning: Killed: Replaced == with != [cxx_eq_to_ne]
+    } else if (coupon && strcmp(coupon, "FIXED5") == 0) {
+                                                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -15,1 +15,1 @@
+-    } else if (coupon && strcmp(coupon, "FIXED5") == 0) {
++    } else if (coupon && strcmp(coupon, "FIXED5") != 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:21:23: warning: Killed: Replaced > with <= [cxx_gt_to_le]
+    if (out->discount > out->subtotal) {
+                      ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -21,1 +21,1 @@
+-    if (out->discount > out->subtotal) {
++    if (out->discount <= out->subtotal) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:24:32: warning: Killed: Replaced - with + [cxx_sub_to_add]
+    discounted = out->subtotal - out->discount;
+                               ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -24,1 +24,1 @@
+-    discounted = out->subtotal - out->discount;
++    discounted = out->subtotal + out->discount;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:25:27: warning: Killed: Replaced * with / [cxx_mul_to_div]
+    out->tax = discounted * tax_basis_points / 10000;
+                          ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -25,1 +25,1 @@
+-    out->tax = discounted * tax_basis_points / 10000;
++    out->tax = discounted / tax_basis_points / 10000;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:25:46: warning: Killed: Replaced / with * [cxx_div_to_mul]
+    out->tax = discounted * tax_basis_points / 10000;
+                                             ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -25,1 +25,1 @@
+-    out->tax = discounted * tax_basis_points / 10000;
++    out->tax = discounted * tax_basis_points * 10000;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:26:32: warning: Killed: Replaced >= with > [cxx_ge_to_gt]
+    out->shipping = discounted >= 5000 ? 0 : 499;
+                               ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -26,1 +26,1 @@
+-    out->shipping = discounted >= 5000 ? 0 : 499;
++    out->shipping = discounted > 5000 ? 0 : 499;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:26:32: warning: Killed: Replaced >= with < [cxx_ge_to_lt]
+    out->shipping = discounted >= 5000 ? 0 : 499;
+                               ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -26,1 +26,1 @@
+-    out->shipping = discounted >= 5000 ? 0 : 499;
++    out->shipping = discounted < 5000 ? 0 : 499;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:27:29: warning: Killed: Replaced + with - [cxx_add_to_sub]
+    out->total = discounted + out->tax + out->shipping;
+                            ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -27,1 +27,1 @@
+-    out->total = discounted + out->tax + out->shipping;
++    out->total = discounted - out->tax + out->shipping;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:27:40: warning: Killed: Replaced + with - [cxx_add_to_sub]
+    out->total = discounted + out->tax + out->shipping;
+                                       ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -27,1 +27,1 @@
+-    out->total = discounted + out->tax + out->shipping;
++    out->total = discounted + out->tax - out->shipping;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:8:44: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    if (!product || !sku || !name || stock < 0 || price_cents < 0) {
+                                           ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -8,1 +8,1 @@
+-    if (!product || !sku || !name || stock < 0 || price_cents < 0) {
++    if (!product || !sku || !name || stock >= 0 || price_cents < 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:8:63: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    if (!product || !sku || !name || stock < 0 || price_cents < 0) {
+                                                              ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -8,1 +8,1 @@
+-    if (!product || !sku || !name || stock < 0 || price_cents < 0) {
++    if (!product || !sku || !name || stock < 0 || price_cents >= 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:11:21: warning: Killed: Replaced >= with > [cxx_ge_to_gt]
+    if (strlen(sku) >= US_SKU_MAX) {
+                    ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -11,1 +11,1 @@
+-    if (strlen(sku) >= US_SKU_MAX) {
++    if (strlen(sku) > US_SKU_MAX) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:11:21: warning: Killed: Replaced >= with < [cxx_ge_to_lt]
+    if (strlen(sku) >= US_SKU_MAX) {
+                    ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -11,1 +11,1 @@
+-    if (strlen(sku) >= US_SKU_MAX) {
++    if (strlen(sku) < US_SKU_MAX) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:14:22: warning: Killed: Replaced >= with > [cxx_ge_to_gt]
+    if (strlen(name) >= US_NAME_MAX) {
+                     ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -14,1 +14,1 @@
+-    if (strlen(name) >= US_NAME_MAX) {
++    if (strlen(name) > US_NAME_MAX) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:14:22: warning: Killed: Replaced >= with < [cxx_ge_to_lt]
+    if (strlen(name) >= US_NAME_MAX) {
+                     ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -14,1 +14,1 @@
+-    if (strlen(name) >= US_NAME_MAX) {
++    if (strlen(name) < US_NAME_MAX) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:25:30: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    if (!product || quantity < 0) {
+                             ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -25,1 +25,1 @@
+-    if (!product || quantity < 0) {
++    if (!product || quantity >= 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:28:18: warning: Killed: Replaced > with >= [cxx_gt_to_ge]
+    if (quantity > product->stock) {
+                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -28,1 +28,1 @@
+-    if (quantity > product->stock) {
++    if (quantity >= product->stock) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:28:18: warning: Killed: Replaced > with <= [cxx_gt_to_le]
+    if (quantity > product->stock) {
+                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -28,1 +28,1 @@
+-    if (quantity > product->stock) {
++    if (quantity <= product->stock) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:36:30: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    if (!product || quantity < 0) {
+                             ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -36,1 +36,1 @@
+-    if (!product || quantity < 0) {
++    if (!product || quantity >= 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:39:24: warning: Killed: Replaced > with <= [cxx_gt_to_le]
+    if (product->stock > INT_MAX - quantity) {
+                       ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -39,1 +39,1 @@
+-    if (product->stock > INT_MAX - quantity) {
++    if (product->stock <= INT_MAX - quantity) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:39:34: warning: Killed: Replaced - with + [cxx_sub_to_add]
+    if (product->stock > INT_MAX - quantity) {
+                                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -39,1 +39,1 @@
+-    if (product->stock > INT_MAX - quantity) {
++    if (product->stock > INT_MAX + quantity) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:22:21: warning: Killed: Replaced >= with > [cxx_ge_to_gt]
+    if (repo->count >= US_PRODUCTS_MAX) {
+                    ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -22,1 +22,1 @@
+-    if (repo->count >= US_PRODUCTS_MAX) {
++    if (repo->count > US_PRODUCTS_MAX) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:22:21: warning: Killed: Replaced >= with < [cxx_ge_to_lt]
+    if (repo->count >= US_PRODUCTS_MAX) {
+                    ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -22,1 +22,1 @@
+-    if (repo->count >= US_PRODUCTS_MAX) {
++    if (repo->count < US_PRODUCTS_MAX) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:25:31: warning: Killed: Replaced ++ with -- [cxx_post_inc_to_post_dec]
+    repo->products[repo->count++] = *product;
+                              ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -25,1 +25,1 @@
+-    repo->products[repo->count++] = *product;
++    repo->products[repo->count--] = *product;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:34:19: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    for (i = 0; i < repo->count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -34,1 +34,1 @@
+-    for (i = 0; i < repo->count; ++i) {
++    for (i = 0; i >= repo->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:34:19: warning: Killed: Replaced < with <= [cxx_lt_to_le]
+    for (i = 0; i < repo->count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -34,1 +34,1 @@
+-    for (i = 0; i < repo->count; ++i) {
++    for (i = 0; i <= repo->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:35:48: warning: Killed: Replaced == with != [cxx_eq_to_ne]
+        if (strcmp(repo->products[i].sku, sku) == 0) {
+                                               ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -35,1 +35,1 @@
+-        if (strcmp(repo->products[i].sku, sku) == 0) {
++        if (strcmp(repo->products[i].sku, sku) != 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:49:19: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    for (i = 0; i < repo->count && found < capacity; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -49,1 +49,1 @@
+-    for (i = 0; i < repo->count && found < capacity; ++i) {
++    for (i = 0; i >= repo->count && found < capacity; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:49:42: warning: Killed: Replaced < with >= [cxx_lt_to_ge]
+    for (i = 0; i < repo->count && found < capacity; ++i) {
+                                         ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -49,1 +49,1 @@
+-    for (i = 0; i < repo->count && found < capacity; ++i) {
++    for (i = 0; i < repo->count && found >= capacity; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:49:42: warning: Killed: Replaced < with <= [cxx_lt_to_le]
+    for (i = 0; i < repo->count && found < capacity; ++i) {
+                                         ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -49,1 +49,1 @@
+-    for (i = 0; i < repo->count && found < capacity; ++i) {
++    for (i = 0; i < repo->count && found <= capacity; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:51:26: warning: Killed: Replaced ++ with -- [cxx_post_inc_to_post_dec]
+            results[found++] = repo->products[i];
+                         ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -51,1 +51,1 @@
+-            results[found++] = repo->products[i];
++            results[found--] = repo->products[i];
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:70:22: warning: Killed: Replaced != with == [cxx_ne_to_eq]
+    if (fclose(file) != 0) {
+                     ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -70,1 +70,1 @@
+-    if (fclose(file) != 0) {
++    if (fclose(file) == 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:90:45: warning: Killed: Replaced != with == [cxx_ne_to_eq]
+    if (fread(&temp, sizeof(temp), 1, file) != 1) {
+                                            ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -90,1 +90,1 @@
+-    if (fread(&temp, sizeof(temp), 1, file) != 1) {
++    if (fread(&temp, sizeof(temp), 1, file) == 1) {
+[info] Survived mutants (34/113):
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:14:39: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+    if (!cart || !product || quantity < 0) {
+                                      ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -14,1 +14,1 @@
+-    if (!cart || !product || quantity < 0) {
++    if (!cart || !product || quantity <= 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:17:34: warning: Survived: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+    for (i = 0; i < cart->count; ++i) {
+                                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -17,1 +17,1 @@
+-    for (i = 0; i < cart->count; ++i) {
++    for (i = 0; i < cart->count; --i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:19:26: warning: Survived: Replaced > with >= [cxx_gt_to_ge]
+            if (quantity > INT_MAX - cart->lines[i].quantity) {
+                         ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -19,1 +19,1 @@
+-            if (quantity > INT_MAX - cart->lines[i].quantity) {
++            if (quantity >= INT_MAX - cart->lines[i].quantity) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:40:19: warning: Survived: Replaced < with >= [cxx_lt_to_ge]
+    for (i = 0; i < cart->count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -40,1 +40,1 @@
+-    for (i = 0; i < cart->count; ++i) {
++    for (i = 0; i >= cart->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:40:19: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+    for (i = 0; i < cart->count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -40,1 +40,1 @@
+-    for (i = 0; i < cart->count; ++i) {
++    for (i = 0; i <= cart->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:40:34: warning: Survived: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+    for (i = 0; i < cart->count; ++i) {
+                                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -40,1 +40,1 @@
+-    for (i = 0; i < cart->count; ++i) {
++    for (i = 0; i < cart->count; --i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:41:54: warning: Survived: Replaced == with != [cxx_eq_to_ne]
+        if (strcmp(cart->lines[i].product->sku, sku) == 0) {
+                                                     ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -41,1 +41,1 @@
+-        if (strcmp(cart->lines[i].product->sku, sku) == 0) {
++        if (strcmp(cart->lines[i].product->sku, sku) != 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:42:53: warning: Survived: Replaced + with - [cxx_add_to_sub]
+            memmove(&cart->lines[i], &cart->lines[i + 1],
+                                                    ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -42,1 +42,1 @@
+-            memmove(&cart->lines[i], &cart->lines[i + 1],
++            memmove(&cart->lines[i], &cart->lines[i - 1],
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:43:34: warning: Survived: Replaced - with + [cxx_sub_to_add]
+                    (cart->count - i) * sizeof(cart->lines[0]));
+                                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -43,1 +43,1 @@
+-                    (cart->count - i) * sizeof(cart->lines[0]));
++                    (cart->count + i) * sizeof(cart->lines[0]));
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c:43:39: warning: Survived: Replaced * with / [cxx_mul_to_div]
+                    (cart->count - i) * sizeof(cart->lines[0]));
+                                      ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/cart.c
+@@ -43,1 +43,1 @@
+-                    (cart->count - i) * sizeof(cart->lines[0]));
++                    (cart->count - i) / sizeof(cart->lines[0]));
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:17:46: warning: Survived: Replaced == with != [cxx_eq_to_ne]
+        if (*text == '"' && fputc('"', file) == EOF) {
+                                             ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -17,1 +17,1 @@
+-        if (*text == '"' && fputc('"', file) == EOF) {
++        if (*text == '"' && fputc('"', file) != EOF) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:48:19: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+    for (i = 0; i < repo->count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -48,1 +48,1 @@
+-    for (i = 0; i < repo->count; ++i) {
++    for (i = 0; i <= repo->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:48:34: warning: Survived: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+    for (i = 0; i < repo->count; ++i) {
+                                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -48,1 +48,1 @@
+-    for (i = 0; i < repo->count; ++i) {
++    for (i = 0; i < repo->count; --i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:54:46: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+                    repo->products[i].stock) < 0) {
+                                             ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -54,1 +54,1 @@
+-                    repo->products[i].stock) < 0) {
++                    repo->products[i].stock) <= 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:88:14: warning: Survived: Replaced >= with > [cxx_ge_to_gt]
+    if (size >= sizeof(buffer)) {
+             ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -88,1 +88,1 @@
+-    if (size >= sizeof(buffer)) {
++    if (size > sizeof(buffer)) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:88:14: warning: Survived: Replaced >= with < [cxx_ge_to_lt]
+    if (size >= sizeof(buffer)) {
+             ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -88,1 +88,1 @@
+-    if (size >= sizeof(buffer)) {
++    if (size < sizeof(buffer)) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c:96:52: warning: Survived: Replaced != with == [cxx_ne_to_eq]
+               sku, name, &price, &stock, &parsed) != 4 ||
+                                                   ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/files.c
+@@ -96,1 +96,1 @@
+-               sku, name, &price, &stock, &parsed) != 4 ||
++               sku, name, &price, &stock, &parsed) == 4 ||
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:25:23: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+        for (i = 0; i < cart->count; ++i) {
+                      ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -25,1 +25,1 @@
+-        for (i = 0; i < cart->count; ++i) {
++        for (i = 0; i <= cart->count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:25:38: warning: Survived: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+        for (i = 0; i < cart->count; ++i) {
+                                     ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -25,1 +25,1 @@
+-        for (i = 0; i < cart->count; ++i) {
++        for (i = 0; i < cart->count; --i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:63:19: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+    for (i = 0; i < order->cart.count; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -63,1 +63,1 @@
+-    for (i = 0; i < order->cart.count; ++i) {
++    for (i = 0; i <= order->cart.count; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c:63:40: warning: Survived: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+    for (i = 0; i < order->cart.count; ++i) {
+                                       ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/order.c
+@@ -63,1 +63,1 @@
+-    for (i = 0; i < order->cart.count; ++i) {
++    for (i = 0; i < order->cart.count; --i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:8:67: warning: Survived: Replaced > with >= [cxx_gt_to_ge]
+    if (!cart || !out || tax_basis_points < 0 || tax_basis_points > 10000) {
+                                                                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -8,1 +8,1 @@
+-    if (!cart || !out || tax_basis_points < 0 || tax_basis_points > 10000) {
++    if (!cart || !out || tax_basis_points < 0 || tax_basis_points >= 10000) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:13:66: warning: Survived: Replaced > with >= [cxx_gt_to_ge]
+    if (coupon && strcmp(coupon, "SAVE10") == 0 && out->subtotal > 10000) {
+                                                                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -13,1 +13,1 @@
+-    if (coupon && strcmp(coupon, "SAVE10") == 0 && out->subtotal > 10000) {
++    if (coupon && strcmp(coupon, "SAVE10") == 0 && out->subtotal >= 10000) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:19:40: warning: Survived: Replaced / with * [cxx_div_to_mul]
+        out->discount += out->subtotal / 20;
+                                       ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -19,1 +19,1 @@
+-        out->discount += out->subtotal / 20;
++        out->discount += out->subtotal * 20;
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c:21:23: warning: Survived: Replaced > with >= [cxx_gt_to_ge]
+    if (out->discount > out->subtotal) {
+                      ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/pricing.c
+@@ -21,1 +21,1 @@
+-    if (out->discount > out->subtotal) {
++    if (out->discount >= out->subtotal) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:8:44: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+    if (!product || !sku || !name || stock < 0 || price_cents < 0) {
+                                           ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -8,1 +8,1 @@
+-    if (!product || !sku || !name || stock < 0 || price_cents < 0) {
++    if (!product || !sku || !name || stock <= 0 || price_cents < 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:8:63: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+    if (!product || !sku || !name || stock < 0 || price_cents < 0) {
+                                                              ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -8,1 +8,1 @@
+-    if (!product || !sku || !name || stock < 0 || price_cents < 0) {
++    if (!product || !sku || !name || stock < 0 || price_cents <= 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:25:30: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+    if (!product || quantity < 0) {
+                             ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -25,1 +25,1 @@
+-    if (!product || quantity < 0) {
++    if (!product || quantity <= 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:36:30: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+    if (!product || quantity < 0) {
+                             ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -36,1 +36,1 @@
+-    if (!product || quantity < 0) {
++    if (!product || quantity <= 0) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c:39:24: warning: Survived: Replaced > with >= [cxx_gt_to_ge]
+    if (product->stock > INT_MAX - quantity) {
+                       ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/product.c
+@@ -39,1 +39,1 @@
+-    if (product->stock > INT_MAX - quantity) {
++    if (product->stock >= INT_MAX - quantity) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:34:34: warning: Survived: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+    for (i = 0; i < repo->count; ++i) {
+                                 ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -34,1 +34,1 @@
+-    for (i = 0; i < repo->count; ++i) {
++    for (i = 0; i < repo->count; --i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:49:19: warning: Survived: Replaced < with <= [cxx_lt_to_le]
+    for (i = 0; i < repo->count && found < capacity; ++i) {
+                  ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -49,1 +49,1 @@
+-    for (i = 0; i < repo->count && found < capacity; ++i) {
++    for (i = 0; i <= repo->count && found < capacity; ++i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:49:54: warning: Survived: Replaced ++ with -- [cxx_pre_inc_to_pre_dec]
+    for (i = 0; i < repo->count && found < capacity; ++i) {
+                                                     ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -49,1 +49,1 @@
+-    for (i = 0; i < repo->count && found < capacity; ++i) {
++    for (i = 0; i < repo->count && found < capacity; --i) {
+/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c:66:46: warning: Survived: Replaced != with == [cxx_ne_to_eq]
+    if (fwrite(repo, sizeof(*repo), 1, file) != 1) {
+                                             ^
+--- a/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
++++ b/home/student/coursework/testing-c-coursework/testing-c-coursework/src/storage.c
+@@ -66,1 +66,1 @@
+-    if (fwrite(repo, sizeof(*repo), 1, file) != 1) {
++    if (fwrite(repo, sizeof(*repo), 1, file) == 1) {
+[info] Mutation score: 69%
+[info] Surviving mutants: 34
+[info] Total execution time: 2.93s

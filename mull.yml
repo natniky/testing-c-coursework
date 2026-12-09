@@ -1,0 +1,7 @@
+includePaths:
+  - '.*src/.*\.c$'
+
+excludePaths:
+  - '.*tests/.*'
+  - '.*fuzz/.*'
+  - '.*src/main\.c$'
