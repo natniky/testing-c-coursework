@@ -232,6 +232,22 @@ static void test_order_reserve_rollback(void) {
     MT_ASSERT_INT_EQ(3, second.stock);
 }
 
+static void test_order_price_rollback(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_order_t order;
+
+    us_product_init(&product, "A-1", "Keyboard", 2000, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 2);
+
+    MT_ASSERT_TRUE(
+        us_order_create(&order, 1, "student",
+                        &cart, NULL, 0, 10001) != US_OK);
+
+    MT_ASSERT_INT_EQ(10, product.stock);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -249,5 +265,6 @@ int main(void) {
     MT_RUN(test_order_pay_cancelled);
     MT_RUN(test_order_cancel_twice);
     MT_RUN(test_order_reserve_rollback);
+    MT_RUN(test_order_price_rollback);
     return MT_RESULT();
 }
