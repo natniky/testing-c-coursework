@@ -102,6 +102,16 @@ static void test_product_release_overflow(void) {
     MT_ASSERT_INT_EQ(INT_MAX, product.stock);
 }
 
+static void test_product_empty_sku(void) {
+    us_product_t product;
+
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT,
+        us_product_init(&product, "", "Keyboard", 2000, 5));
+
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT,
+        us_product_init(&product, "   ", "Keyboard", 2000, 5));
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -113,5 +123,6 @@ int main(void) {
     MT_RUN(test_product_reserve_all_stock);
     MT_RUN(test_product_release_negative_quantity);
     MT_RUN(test_product_release_overflow);
+    MT_RUN(test_product_empty_sku);
     return MT_RESULT();
 }
