@@ -162,6 +162,43 @@ static void test_cart_remove_missing(void) {
     MT_ASSERT_INT_EQ(0, cart.count);
 }
 
+static void test_cart_remove_middle(void) {
+    us_product_t a, b, c;
+    us_cart_t cart;
+
+    us_product_init(&a, "A", "A", 1000, 10);
+    us_product_init(&b, "B", "B", 2000, 10);
+    us_product_init(&c, "C", "C", 3000, 10);
+
+    us_cart_init(&cart);
+
+    us_cart_add(&cart, &a, 1);
+    us_cart_add(&cart, &b, 1);
+    us_cart_add(&cart, &c, 1);
+
+    MT_ASSERT_INT_EQ(US_OK, us_cart_remove(&cart, "B"));
+    MT_ASSERT_INT_EQ(2, cart.count);
+    MT_ASSERT_STR_EQ("A", cart.lines[0].product->sku);
+    MT_ASSERT_STR_EQ("C", cart.lines[1].product->sku);
+    MT_ASSERT_INT_EQ(4000, us_cart_subtotal(&cart));
+}
+
+static void test_cart_quantity_overflow(void) {
+    us_product_t product;
+    us_cart_t cart;
+
+    us_product_init(&product, "A", "A", 1000, INT_MAX);
+    us_cart_init(&cart);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_cart_add(&cart, &product, INT_MAX));
+
+    MT_ASSERT_INT_EQ(US_ERR_RANGE,
+        us_cart_add(&cart, &product, 1));
+
+    MT_ASSERT_INT_EQ(INT_MAX, cart.lines[0].quantity);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -178,5 +215,7 @@ int main(void) {
     MT_RUN(test_cart_large_subtotal);
     MT_RUN(test_cart_clear);
     MT_RUN(test_cart_remove_missing);
+    MT_RUN(test_cart_remove_middle);
+    MT_RUN(test_cart_quantity_overflow);
     return MT_RESULT();
 }
