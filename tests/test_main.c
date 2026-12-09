@@ -467,6 +467,76 @@ static void test_repository_load_preserve(void) {
     MT_ASSERT_STR_EQ("A-1", repo.products[0].sku);
 }
 
+static void test_cart_remove_middle(void) {
+    us_product_t a, b, c;
+    us_cart_t cart;
+
+    us_product_init(&a, "A", "A", 1000, 5);
+    us_product_init(&b, "B", "B", 1000, 5);
+    us_product_init(&c, "C", "C", 1000, 5);
+
+    us_cart_init(&cart);
+
+    us_cart_add(&cart, &a, 1);
+    us_cart_add(&cart, &b, 1);
+    us_cart_add(&cart, &c, 1);
+
+    MT_ASSERT_INT_EQ(US_OK, us_cart_remove(&cart, "B"));
+    MT_ASSERT_INT_EQ(2, cart.count);
+    MT_ASSERT_STR_EQ("A", cart.lines[0].product->sku);
+    MT_ASSERT_STR_EQ("C", cart.lines[1].product->sku);
+}
+
+static void test_product_zero_stock(void) {
+    us_product_t product;
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_product_init(&product, "A", "Keyboard", 1000, 0));
+
+    MT_ASSERT_INT_EQ(0, product.stock);
+}
+
+static void test_product_release_int_max_boundary(void) {
+    us_product_t product;
+
+    us_product_init(&product, "A", "Keyboard", 1000, INT_MAX - 1);
+
+    MT_ASSERT_INT_EQ(US_OK, us_product_release(&product, 1));
+    MT_ASSERT_INT_EQ(INT_MAX, product.stock);
+}
+
+static void test_parse_product_valid_line(void) {
+    us_product_t product;
+    const char *line = "A-1,Keyboard,1000,10";
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_parse_product_line(
+            (const uint8_t *)line,
+            strlen(line),
+            &product));
+
+    MT_ASSERT_STR_EQ("A-1", product.sku);
+    MT_ASSERT_STR_EQ("Keyboard", product.name);
+    MT_ASSERT_INT_EQ(1000, product.price_cents);
+    MT_ASSERT_INT_EQ(10, product.stock);
+}
+
+static void test_pricing_max_tax(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_price_t price;
+
+    us_product_init(&product, "A", "Keyboard", 1000, 5);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 1);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_calculate_total(&cart, NULL, 0, 10000, &price));
+
+    MT_ASSERT_INT_EQ(1000, price.tax);
+    MT_ASSERT_INT_EQ(2499, price.total);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -497,5 +567,10 @@ int main(void) {
     MT_RUN(test_export_csv_comma);
     MT_RUN(test_parse_product_invalid_stock);
     MT_RUN(test_repository_load_preserve);
+    MT_RUN(test_cart_remove_middle);
+    MT_RUN(test_product_zero_stock);
+    MT_RUN(test_product_release_int_max_boundary);
+    MT_RUN(test_parse_product_valid_line);
+    MT_RUN(test_pricing_max_tax);
     return MT_RESULT();
 }
