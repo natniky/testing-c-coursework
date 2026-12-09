@@ -133,6 +133,22 @@ static void test_cart_capacity(void) {
     MT_ASSERT_INT_EQ(US_CART_MAX, cart.count);
 }
 
+static void test_cart_quantity_overflow(void) {
+    us_product_t product;
+    us_cart_t cart;
+
+    us_product_init(&product, "A-1", "Keyboard", 2000, INT_MAX);
+    us_cart_init(&cart);
+
+    MT_ASSERT_INT_EQ(US_OK,
+                     us_cart_add(&cart, &product, INT_MAX));
+
+    MT_ASSERT_TRUE(
+        us_cart_add(&cart, &product, 1) != US_OK);
+
+    MT_ASSERT_INT_EQ(INT_MAX, cart.lines[0].quantity);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -145,5 +161,6 @@ int main(void) {
     MT_RUN(test_product_long_name);
     MT_RUN(test_cart_add_same_product);
     MT_RUN(test_cart_capacity);
+    MT_RUN(test_cart_quantity_overflow);
     return MT_RESULT();
 }
