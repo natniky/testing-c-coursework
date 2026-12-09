@@ -4,7 +4,7 @@
 
 int us_product_init(us_product_t *product, const char *sku, const char *name,
                     int64_t price_cents, int stock) {
-    if (!product || !sku || !name || stock < 0) {
+    if (!product || !sku || !name || stock < 0 || price_cents < 0) {
         return US_ERR_ARGUMENT;
     }
     strcpy(product->sku, sku);

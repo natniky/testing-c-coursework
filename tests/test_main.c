@@ -33,9 +33,19 @@ static void test_regular_total(void) {
     MT_ASSERT_INT_EQ(1699, price.total);
 }
 
+static void test_product_negative_price(void) {
+    us_product_t product;
+
+    int result = us_product_init(&product, "A-1",
+                                 "Keyboard", -100, 5);
+
+    MT_ASSERT_TRUE(result != US_OK);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
     MT_RUN(test_regular_total);
+    MT_RUN(test_product_negative_price);
     return MT_RESULT();
 }
