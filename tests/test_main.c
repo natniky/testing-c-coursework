@@ -361,6 +361,24 @@ static void test_repository_search_capacity(void) {
     MT_ASSERT_STR_EQ("A-1", results[0].sku);
 }
 
+static void test_repository_load_empty(void) {
+    us_repository_t repo;
+    const char *path = "test_empty_repo.bin";
+    FILE *file;
+    int rc;
+
+    us_repository_init(&repo);
+
+    file = fopen(path, "wb");
+    MT_ASSERT_TRUE(file != NULL);
+    fclose(file);
+
+    rc = us_repository_load(&repo, path);
+    remove(path);
+
+    MT_ASSERT_INT_EQ(US_ERR_IO, rc);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -385,5 +403,6 @@ int main(void) {
     MT_RUN(test_pricing_shipping_boundary);
     MT_RUN(test_repository_capacity);
     MT_RUN(test_repository_search_capacity);
+    MT_RUN(test_repository_load_empty);
     return MT_RESULT();
 }
