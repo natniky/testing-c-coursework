@@ -4,6 +4,30 @@
 #include <stdlib.h>
 #include <string.h>
 
+static int write_csv_field(FILE *file, const char *text) {
+    if (!strpbrk(text, ",\"\r\n")) {
+        return fputs(text, file) == EOF ? -1 : 0;
+    }
+
+    if (fputc('"', file) == EOF) {
+        return -1;
+    }
+
+    while (*text) {
+        if (*text == '"' && fputc('"', file) == EOF) {
+            return -1;
+        }
+
+        if (fputc(*text, file) == EOF) {
+            return -1;
+        }
+
+        text++;
+    }
+
+    return fputc('"', file) == EOF ? -1 : 0;
+}
+
 int us_export_csv(const us_repository_t *repo, const char *directory, const char *filename) {
     char path[128];
     FILE *file;
@@ -22,9 +46,10 @@ int us_export_csv(const us_repository_t *repo, const char *directory, const char
     }
 
     for (i = 0; i < repo->count; ++i) {
-        if (fprintf(file, "%s,%s,%lld,%d\n",
-                    repo->products[i].sku,
-                    repo->products[i].name,
+        if (write_csv_field(file, repo->products[i].sku) < 0 ||
+            fputc(',', file) == EOF ||
+            write_csv_field(file, repo->products[i].name) < 0 ||
+            fprintf(file, ",%lld,%d\n",
                     (long long)repo->products[i].price_cents,
                     repo->products[i].stock) < 0) {
             fclose(file);

@@ -402,6 +402,35 @@ static void test_export_csv_failure(void) {
         us_export_csv(&repo, "/dev", "full"));
 }
 
+static void test_export_csv_comma(void) {
+    us_repository_t repo;
+    us_product_t product;
+    char line[256];
+    FILE *file;
+
+    us_repository_init(&repo);
+
+    us_product_init(&product, "A-1",
+                    "Keyboard, black", 1000, 10);
+
+    us_repository_put(&repo, &product);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_export_csv(&repo, ".", "test_export.csv"));
+
+    file = fopen("test_export.csv", "r");
+    MT_ASSERT_TRUE(file != NULL);
+
+    fgets(line, sizeof(line), file);
+    fgets(line, sizeof(line), file);
+
+    fclose(file);
+    remove("test_export.csv");
+
+    MT_ASSERT_STR_EQ(
+        "A-1,\"Keyboard, black\",1000,10\n", line);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -429,5 +458,6 @@ int main(void) {
     MT_RUN(test_repository_load_empty);
     MT_RUN(test_repository_save_failure);
     MT_RUN(test_export_csv_failure);
+    MT_RUN(test_export_csv_comma);
     return MT_RESULT();
 }
