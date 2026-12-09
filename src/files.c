@@ -16,13 +16,26 @@ int us_export_csv(const us_repository_t *repo, const char *directory, const char
     if (!file) {
         return US_ERR_IO;
     }
-    fputs("sku,name,price_cents,stock\n", file);
-    for (i = 0; i < repo->count; ++i) {
-        fprintf(file, "%s,%s,%lld,%d\n", repo->products[i].sku,
-                repo->products[i].name, (long long)repo->products[i].price_cents,
-                repo->products[i].stock);
+    if (fputs("sku,name,price_cents,stock\n", file) == EOF) {
+        fclose(file);
+        return US_ERR_IO;
     }
-    fclose(file);
+
+    for (i = 0; i < repo->count; ++i) {
+        if (fprintf(file, "%s,%s,%lld,%d\n",
+                    repo->products[i].sku,
+                    repo->products[i].name,
+                    (long long)repo->products[i].price_cents,
+                    repo->products[i].stock) < 0) {
+            fclose(file);
+            return US_ERR_IO;
+        }
+    }
+
+    if (fclose(file) != 0) {
+        return US_ERR_IO;
+    }
+
     return US_OK;
 }
 
