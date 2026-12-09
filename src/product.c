@@ -8,6 +8,9 @@ int us_product_init(us_product_t *product, const char *sku, const char *name,
     if (!product || !sku || !name || stock < 0 || price_cents < 0) {
         return US_ERR_ARGUMENT;
     }
+    if (strlen(sku) >= US_SKU_MAX) {
+        return US_ERR_RANGE;
+    }
     strcpy(product->sku, sku);
     strcpy(product->name, name);
     product->price_cents = price_cents;
