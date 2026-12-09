@@ -112,6 +112,56 @@ static void test_product_empty_sku(void) {
         us_product_init(&product, "   ", "Keyboard", 2000, 5));
 }
 
+static void test_cart_add_repeated(void) {
+    us_product_t product;
+    us_cart_t cart;
+
+    us_product_init(&product, "A-1", "Keyboard", 1000, 10);
+    us_cart_init(&cart);
+
+    MT_ASSERT_INT_EQ(US_OK, us_cart_add(&cart, &product, 2));
+    MT_ASSERT_INT_EQ(US_OK, us_cart_add(&cart, &product, 3));
+
+    MT_ASSERT_INT_EQ(1, cart.count);
+    MT_ASSERT_INT_EQ(5, cart.lines[0].quantity);
+}
+
+static void test_cart_large_subtotal(void) {
+    us_product_t product;
+    us_cart_t cart;
+
+    us_product_init(&product, "A-1", "Product",
+                    3000000000LL, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 1);
+
+    MT_ASSERT_INT_EQ(3000000000LL, us_cart_subtotal(&cart));
+}
+
+static void test_cart_clear(void) {
+    us_product_t product;
+    us_cart_t cart;
+
+    us_product_init(&product, "A-1", "Keyboard", 1000, 10);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 2);
+
+    us_cart_clear(&cart);
+
+    MT_ASSERT_INT_EQ(0, cart.count);
+    MT_ASSERT_INT_EQ(0, us_cart_subtotal(&cart));
+}
+
+static void test_cart_remove_missing(void) {
+    us_cart_t cart;
+
+    us_cart_init(&cart);
+
+    MT_ASSERT_INT_EQ(US_ERR_NOT_FOUND,
+                     us_cart_remove(&cart, "UNKNOWN"));
+    MT_ASSERT_INT_EQ(0, cart.count);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -124,5 +174,9 @@ int main(void) {
     MT_RUN(test_product_release_negative_quantity);
     MT_RUN(test_product_release_overflow);
     MT_RUN(test_product_empty_sku);
+    MT_RUN(test_cart_add_repeated);
+    MT_RUN(test_cart_large_subtotal);
+    MT_RUN(test_cart_clear);
+    MT_RUN(test_cart_remove_missing);
     return MT_RESULT();
 }

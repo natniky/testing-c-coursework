@@ -1,0 +1,18 @@
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:126: assertion failed: (long long)(5) == (long long)(cart.lines[0].quantity)
+/home/student/coursework/testing-c-coursework/testing-c-coursework/tests/test_main.c:138: assertion failed: (long long)(3000000000LL) == (long long)(us_cart_subtotal(&cart))
+[PASS] test_product_regular_initialization
+[PASS] test_regular_cart_subtotal
+[PASS] test_regular_total
+[PASS] test_product_negative_price
+[PASS] test_product_long_sku
+[PASS] test_product_long_name
+[PASS] test_product_sku_normalization
+[PASS] test_product_reserve_all_stock
+[PASS] test_product_release_negative_quantity
+[PASS] test_product_release_overflow
+[PASS] test_product_empty_sku
+[FAIL] test_cart_add_repeated
+[FAIL] test_cart_large_subtotal
+[PASS] test_cart_clear
+[PASS] test_cart_remove_missing
+15 tests, 2 failures
