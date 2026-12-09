@@ -341,6 +341,26 @@ static void test_repository_capacity(void) {
     MT_ASSERT_INT_EQ(US_PRODUCTS_MAX, repo.count);
 }
 
+static void test_repository_search_capacity(void) {
+    us_repository_t repo;
+    us_product_t first;
+    us_product_t second;
+    us_product_t results[2];
+
+    us_repository_init(&repo);
+
+    us_product_init(&first, "A-1", "Keyboard", 1000, 10);
+    us_product_init(&second, "A-2", "Keyboard", 2000, 10);
+
+    us_repository_put(&repo, &first);
+    us_repository_put(&repo, &second);
+
+    MT_ASSERT_INT_EQ(1,
+        us_repository_search(&repo, "Keyboard", results, 1));
+
+    MT_ASSERT_STR_EQ("A-1", results[0].sku);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -364,5 +384,6 @@ int main(void) {
     MT_RUN(test_pricing_discount_limit);
     MT_RUN(test_pricing_shipping_boundary);
     MT_RUN(test_repository_capacity);
+    MT_RUN(test_repository_search_capacity);
     return MT_RESULT();
 }
