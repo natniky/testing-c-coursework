@@ -302,6 +302,95 @@ static void test_pricing_rounding(void) {
     MT_ASSERT_INT_EQ(11, price.tax);
 }
 
+static void test_order_reserve_rollback(void) {
+    us_product_t a, b;
+    us_cart_t cart;
+    us_order_t order;
+
+    us_product_init(&a, "A", "A", 1000, 5);
+    us_product_init(&b, "B", "B", 1000, 0);
+
+    us_cart_init(&cart);
+    us_cart_add(&cart, &a, 2);
+    us_cart_add(&cart, &b, 1);
+
+    MT_ASSERT_INT_EQ(US_ERR_STOCK,
+        us_order_create(&order, 1, "student",
+                        &cart, NULL, 0, 0));
+
+    MT_ASSERT_INT_EQ(5, a.stock);
+    MT_ASSERT_INT_EQ(0, b.stock);
+}
+
+static void test_order_pricing_rollback(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_order_t order;
+
+    us_product_init(&product, "A", "A", 1000, 5);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 2);
+
+    MT_ASSERT_INT_EQ(US_ERR_ARGUMENT,
+        us_order_create(&order, 1, "student",
+                        &cart, NULL, 0, -100));
+
+    MT_ASSERT_INT_EQ(5, product.stock);
+}
+
+static void test_order_ship_new_rejected(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_order_t order;
+
+    us_product_init(&product, "A", "A", 1000, 5);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 1);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_order_create(&order, 1, "student",
+                        &cart, NULL, 0, 0));
+
+    MT_ASSERT_INT_EQ(US_ERR_STATE, us_order_ship(&order));
+    MT_ASSERT_INT_EQ(US_ORDER_NEW, order.status);
+}
+
+static void test_order_pay_cancelled_rejected(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_order_t order;
+
+    us_product_init(&product, "A", "A", 1000, 5);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 1);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_order_create(&order, 1, "student",
+                        &cart, NULL, 0, 0));
+
+    MT_ASSERT_INT_EQ(US_OK, us_order_cancel(&order));
+    MT_ASSERT_INT_EQ(US_ERR_STATE, us_order_pay(&order));
+    MT_ASSERT_INT_EQ(US_ORDER_CANCELLED, order.status);
+}
+
+static void test_order_snapshot(void) {
+    us_product_t product;
+    us_cart_t cart;
+    us_order_t order;
+
+    us_product_init(&product, "A", "A", 1000, 5);
+    us_cart_init(&cart);
+    us_cart_add(&cart, &product, 2);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_order_create(&order, 1, "student",
+                        &cart, NULL, 0, 0));
+
+    MT_ASSERT_INT_EQ(0, cart.count);
+    MT_ASSERT_INT_EQ(1, order.cart.count);
+    MT_ASSERT_INT_EQ(2, order.cart.lines[0].quantity);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -327,5 +416,10 @@ int main(void) {
     MT_RUN(test_pricing_shipping_boundary);
     MT_RUN(test_pricing_vip_after_coupon);
     MT_RUN(test_pricing_rounding);
+    MT_RUN(test_order_reserve_rollback);
+    MT_RUN(test_order_pricing_rollback);
+    MT_RUN(test_order_ship_new_rejected);
+    MT_RUN(test_order_pay_cancelled_rejected);
+    MT_RUN(test_order_snapshot);
     return MT_RESULT();
 }
