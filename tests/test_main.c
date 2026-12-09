@@ -431,6 +431,17 @@ static void test_export_csv_comma(void) {
         "A-1,\"Keyboard, black\",1000,10\n", line);
 }
 
+static void test_parse_product_invalid_stock(void) {
+    us_product_t product;
+    const char *line = "A-1,Keyboard,1000,10abc";
+
+    MT_ASSERT_INT_EQ(US_ERR_FORMAT,
+        us_parse_product_line(
+            (const uint8_t *)line,
+            strlen(line),
+            &product));
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -459,5 +470,6 @@ int main(void) {
     MT_RUN(test_repository_save_failure);
     MT_RUN(test_export_csv_failure);
     MT_RUN(test_export_csv_comma);
+    MT_RUN(test_parse_product_invalid_stock);
     return MT_RESULT();
 }
