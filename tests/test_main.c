@@ -95,6 +95,20 @@ static void test_product_long_name(void) {
     MT_ASSERT_TRUE(result != US_OK);
 }
 
+static void test_cart_add_same_product(void) {
+    us_product_t product;
+    us_cart_t cart;
+
+    us_product_init(&product, "A-1", "Keyboard", 2000, 10);
+    us_cart_init(&cart);
+
+    MT_ASSERT_INT_EQ(US_OK, us_cart_add(&cart, &product, 2));
+    MT_ASSERT_INT_EQ(US_OK, us_cart_add(&cart, &product, 3));
+
+    MT_ASSERT_INT_EQ(1, cart.count);
+    MT_ASSERT_INT_EQ(5, cart.lines[0].quantity);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -105,5 +119,6 @@ int main(void) {
     MT_RUN(test_product_release_overflow);
     MT_RUN(test_product_long_sku);
     MT_RUN(test_product_long_name);
+    MT_RUN(test_cart_add_same_product);
     return MT_RESULT();
 }
