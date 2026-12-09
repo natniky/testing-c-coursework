@@ -80,15 +80,23 @@ int us_parse_product_line(const uint8_t *data, size_t size, us_product_t *produc
     long long price;
     int stock;
     int parsed = 0;
+
     if (!data || !product) {
         return US_ERR_ARGUMENT;
     }
+
+    if (size >= sizeof(buffer)) {
+        return US_ERR_FORMAT;
+    }
+
     memcpy(buffer, data, size);
     buffer[size] = '\0';
+
     if (sscanf(buffer, "%15[^,],%63[^,],%lld,%d %n",
                sku, name, &price, &stock, &parsed) != 4 ||
         buffer[parsed] != '\0') {
         return US_ERR_FORMAT;
     }
+
     return us_product_init(product, sku, name, price, stock);
 }
