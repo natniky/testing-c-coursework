@@ -5,7 +5,7 @@
 
 void us_repository_init(us_repository_t *repo) {
     if (repo) {
-        repo->count = 0;
+        memset(repo, 0, sizeof(*repo));
     }
 }
 
