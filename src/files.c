@@ -4,25 +4,76 @@
 #include <stdlib.h>
 #include <string.h>
 
-int us_export_csv(const us_repository_t *repo, const char *directory, const char *filename) {
+static int write_csv_field(FILE *file, const char *text) {
+    if (!strpbrk(text, ",\"\r\n")) {
+        return fputs(text, file) == EOF ? -1 : 0;
+    }
+
+    if (fputc('"', file) == EOF) {
+        return -1;
+    }
+
+    while (*text) {
+        if (*text == '"' && fputc('"', file) == EOF) {
+            return -1;
+        }
+
+        if (fputc(*text, file) == EOF) {
+            return -1;
+        }
+
+        text++;
+    }
+
+    return fputc('"', file) == EOF ? -1 : 0;
+}
+
+int us_export_csv(const us_repository_t *repo,
+                  const char *directory,
+                  const char *filename) {
     char path[128];
     FILE *file;
     size_t i;
+    int length;
+
     if (!repo || !directory || !filename) {
         return US_ERR_ARGUMENT;
     }
-    sprintf(path, "%s/%s", directory, filename);
+
+    length = snprintf(path, sizeof(path),
+                      "%s/%s", directory, filename);
+
+    if (length < 0 || (size_t)length >= sizeof(path)) {
+        return US_ERR_RANGE;
+    }
+
     file = fopen(path, "w");
+
     if (!file) {
         return US_ERR_IO;
     }
-    fputs("sku,name,price_cents,stock\n", file);
-    for (i = 0; i < repo->count; ++i) {
-        fprintf(file, "%s,%s,%lld,%d\n", repo->products[i].sku,
-                repo->products[i].name, (long long)repo->products[i].price_cents,
-                repo->products[i].stock);
+
+    if (fputs("sku,name,price_cents,stock\n", file) == EOF) {
+        fclose(file);
+        return US_ERR_IO;
     }
-    fclose(file);
+
+    for (i = 0; i < repo->count; ++i) {
+        if (write_csv_field(file, repo->products[i].sku) != 0 ||
+            fputc(',', file) == EOF ||
+            write_csv_field(file, repo->products[i].name) != 0 ||
+            fprintf(file, ",%lld,%d\n",
+                (long long)repo->products[i].price_cents,
+                repo->products[i].stock) < 0) {
+            fclose(file);
+            return US_ERR_IO;
+        }
+    }
+
+    if (fclose(file) != 0) {
+        return US_ERR_IO;
+    }
+
     return US_OK;
 }
 
