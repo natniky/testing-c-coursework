@@ -1,0 +1,62 @@
+==28690== Memcheck, a memory error detector
+==28690== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==28690== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==28690== Command: ./build/unishop_tests
+==28690== 
+Authentication failed
+[PASS] test_product_regular_initialization
+[PASS] test_regular_cart_subtotal
+[PASS] test_regular_total
+[PASS] test_product_negative_price
+[PASS] test_product_long_sku
+[PASS] test_product_long_name
+[PASS] test_product_sku_normalization
+[PASS] test_product_reserve_all_stock
+[PASS] test_product_release_negative_quantity
+[PASS] test_product_release_overflow
+[PASS] test_product_empty_sku
+[PASS] test_cart_add_repeated
+[PASS] test_cart_large_subtotal
+[PASS] test_cart_clear
+[PASS] test_cart_remove_missing
+[PASS] test_cart_remove_middle
+[PASS] test_cart_quantity_overflow
+[PASS] test_pricing_negative_tax
+[PASS] test_pricing_save10_boundary
+[PASS] test_pricing_discount_limit
+[PASS] test_pricing_tax_after_discount
+[PASS] test_pricing_shipping_boundary
+[PASS] test_pricing_vip_after_coupon
+[PASS] test_pricing_rounding
+[PASS] test_order_reserve_rollback
+[PASS] test_order_pricing_rollback
+[PASS] test_order_ship_new_rejected
+[PASS] test_order_pay_cancelled_rejected
+[PASS] test_order_snapshot
+[PASS] test_storage_capacity
+[PASS] test_storage_search_capacity
+[PASS] test_storage_save_failure
+[PASS] test_storage_load_preserve
+[PASS] test_files_export_failure
+[PASS] test_files_parse_valid
+[PASS] test_files_export_comma
+[PASS] test_files_backup_regular
+[PASS] test_files_parse_long_input
+[PASS] test_files_parse_invalid
+[PASS] test_auth_register_regular
+[PASS] test_auth_duplicate_user
+[PASS] test_auth_login_regular
+[PASS] test_auth_long_username
+[PASS] test_auth_long_email
+[PASS] test_auth_capacity
+[PASS] test_auth_login_counter_reset
+46 tests, 0 failures
+==28690== 
+==28690== HEAP SUMMARY:
+==28690==     in use at exit: 0 bytes in 0 blocks
+==28690==   total heap usage: 21 allocs, 21 frees, 49,776 bytes allocated
+==28690== 
+==28690== All heap blocks were freed -- no leaks are possible
+==28690== 
+==28690== For lists of detected and suppressed errors, rerun with: -s
+==28690== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
