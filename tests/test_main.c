@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdio.h>
 #include "unishop/files.h"
+#include "unishop/auth.h"
 
 static void test_product_regular_initialization(void) {
     us_product_t product;
@@ -560,6 +561,48 @@ static void test_files_parse_invalid(void) {
             strlen(line), &product));
 }
 
+static void test_auth_register_regular(void) {
+    us_auth_t auth;
+
+    us_auth_init(&auth);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_auth_register(&auth, "student",
+                         "Password123", "student@example.com"));
+
+    MT_ASSERT_INT_EQ(1, auth.count);
+    MT_ASSERT_STR_EQ("student", auth.users[0].username);
+}
+
+static void test_auth_duplicate_user(void) {
+    us_auth_t auth;
+
+    us_auth_init(&auth);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_auth_register(&auth, "student",
+                         "Password123", "student@example.com"));
+
+    MT_ASSERT_INT_EQ(US_ERR_STATE,
+        us_auth_register(&auth, "student",
+                         "Password123", "student@example.com"));
+
+    MT_ASSERT_INT_EQ(1, auth.count);
+}
+
+static void test_auth_login_regular(void) {
+    us_auth_t auth;
+
+    us_auth_init(&auth);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_auth_register(&auth, "student",
+                         "Password123", "student@example.com"));
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_auth_login(&auth, "student", "Password123", 1000));
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -600,5 +643,8 @@ int main(void) {
     MT_RUN(test_files_backup_regular);
     MT_RUN(test_files_parse_long_input);
     MT_RUN(test_files_parse_invalid);
+    MT_RUN(test_auth_register_regular);
+    MT_RUN(test_auth_duplicate_user);
+    MT_RUN(test_auth_login_regular);
     return MT_RESULT();
 }
