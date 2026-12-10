@@ -5,6 +5,7 @@
 #include <limits.h>
 #include <string.h>
 #include <stdio.h>
+#include "unishop/files.h"
 
 static void test_product_regular_initialization(void) {
     us_product_t product;
@@ -460,6 +461,60 @@ static void test_storage_load_preserve(void) {
     MT_ASSERT_STR_EQ("A-1", repo.products[0].sku);
 }
 
+static void test_files_export_failure(void) {
+    us_repository_t repo = {0};
+
+    us_repository_init(&repo);
+
+    MT_ASSERT_INT_EQ(US_ERR_IO,
+        us_export_csv(&repo, "/dev", "full"));
+}
+
+static void test_files_parse_valid(void) {
+    us_product_t product;
+    const char *line = "A-1,Keyboard,1000,10";
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_parse_product_line(
+            (const uint8_t *)line,
+            strlen(line), &product));
+
+    MT_ASSERT_STR_EQ("A-1", product.sku);
+    MT_ASSERT_INT_EQ(1000, product.price_cents);
+    MT_ASSERT_INT_EQ(10, product.stock);
+}
+
+static void test_files_export_comma(void) {
+    us_repository_t repo = {0};
+    us_product_t product;
+    char line[256];
+    FILE *file;
+    int read_ok;
+
+    us_repository_init(&repo);
+    us_product_init(&product, "A-1",
+                    "Keyboard, black", 1000, 10);
+
+    us_repository_put(&repo, &product);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_export_csv(&repo, ".", "ai_test.csv"));
+
+    file = fopen("ai_test.csv", "r");
+    MT_ASSERT_TRUE(file != NULL);
+
+    read_ok = fgets(line, sizeof(line), file) != NULL
+           && fgets(line, sizeof(line), file) != NULL;
+
+    fclose(file);
+    remove("ai_test.csv");
+
+    MT_ASSERT_TRUE(read_ok);
+
+    MT_ASSERT_STR_EQ(
+        "A-1,\"Keyboard, black\",1000,10\n", line);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -494,5 +549,8 @@ int main(void) {
     MT_RUN(test_storage_search_capacity);
     MT_RUN(test_storage_save_failure);
     MT_RUN(test_storage_load_preserve);
+    MT_RUN(test_files_export_failure);
+    MT_RUN(test_files_parse_valid);
+    MT_RUN(test_files_export_comma);
     return MT_RESULT();
 }
