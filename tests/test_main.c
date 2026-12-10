@@ -4,6 +4,7 @@
 #include "unishop/storage.h"
 #include <limits.h>
 #include <string.h>
+#include <stdio.h>
 
 static void test_product_regular_initialization(void) {
     us_product_t product;
@@ -391,6 +392,74 @@ static void test_order_snapshot(void) {
     MT_ASSERT_INT_EQ(2, order.cart.lines[0].quantity);
 }
 
+static void test_storage_capacity(void) {
+    us_repository_t repo;
+    us_product_t product;
+
+    us_repository_init(&repo);
+
+    for (int i = 0; i < US_PRODUCTS_MAX; i++) {
+        char sku[US_SKU_MAX];
+        snprintf(sku, sizeof(sku), "P%d", i);
+        us_product_init(&product, sku, "Product", 1000, 10);
+        MT_ASSERT_INT_EQ(US_OK, us_repository_put(&repo, &product));
+    }
+
+    us_product_init(&product, "EXTRA", "Extra", 1000, 10);
+
+    MT_ASSERT_TRUE(us_repository_put(&repo, &product) != US_OK);
+    MT_ASSERT_INT_EQ(US_PRODUCTS_MAX, repo.count);
+}
+
+static void test_storage_search_capacity(void) {
+    us_repository_t repo;
+    us_product_t product;
+    us_product_t results[2];
+
+    us_repository_init(&repo);
+
+    us_product_init(&product, "A", "Keyboard", 1000, 10);
+    us_repository_put(&repo, &product);
+
+    us_product_init(&product, "B", "Keyboard Pro", 2000, 10);
+    us_repository_put(&repo, &product);
+
+    MT_ASSERT_INT_EQ(1,
+        us_repository_search(&repo, "Keyboard", results, 1));
+}
+
+static void test_storage_save_failure(void) {
+    us_repository_t repo;
+
+    us_repository_init(&repo);
+
+    MT_ASSERT_INT_EQ(US_ERR_IO,
+        us_repository_save(&repo, "/dev/full"));
+}
+
+static void test_storage_load_preserve(void) {
+    us_repository_t repo;
+    us_product_t product;
+    FILE *file;
+
+    us_repository_init(&repo);
+    us_product_init(&product, "A-1", "Keyboard", 1000, 10);
+    us_repository_put(&repo, &product);
+
+    file = fopen("test_partial_repo.bin", "wb");
+    MT_ASSERT_TRUE(file != NULL);
+
+    fputc('X', file);
+    fclose(file);
+
+    int rc = us_repository_load(&repo, "test_partial_repo.bin");
+    remove("test_partial_repo.bin");
+
+    MT_ASSERT_INT_EQ(US_ERR_IO, rc);
+    MT_ASSERT_INT_EQ(1, repo.count);
+    MT_ASSERT_STR_EQ("A-1", repo.products[0].sku);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -421,5 +490,9 @@ int main(void) {
     MT_RUN(test_order_ship_new_rejected);
     MT_RUN(test_order_pay_cancelled_rejected);
     MT_RUN(test_order_snapshot);
+    MT_RUN(test_storage_capacity);
+    MT_RUN(test_storage_search_capacity);
+    MT_RUN(test_storage_save_failure);
+    MT_RUN(test_storage_load_preserve);
     return MT_RESULT();
 }
