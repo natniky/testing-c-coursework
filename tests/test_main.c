@@ -515,6 +515,51 @@ static void test_files_export_comma(void) {
         "A-1,\"Keyboard, black\",1000,10\n", line);
 }
 
+static void test_files_backup_regular(void) {
+    FILE *file;
+    char buffer[32] = {0};
+
+    file = fopen("test_source.txt", "w");
+    MT_ASSERT_TRUE(file != NULL);
+
+    fputs("Backup test", file);
+    fclose(file);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_backup_file("test_source.txt", "test_backup.txt"));
+
+    file = fopen("test_backup.txt", "r");
+    MT_ASSERT_TRUE(file != NULL);
+
+    fgets(buffer, sizeof(buffer), file);
+    fclose(file);
+
+    remove("test_source.txt");
+    remove("test_backup.txt");
+
+    MT_ASSERT_STR_EQ("Backup test", buffer);
+}
+
+static void test_files_parse_long_input(void) {
+    us_product_t product;
+    uint8_t data[100];
+
+    memset(data, 'A', sizeof(data));
+
+    MT_ASSERT_INT_EQ(US_ERR_FORMAT,
+        us_parse_product_line(data, sizeof(data), &product));
+}
+
+static void test_files_parse_invalid(void) {
+    us_product_t product;
+    const char *line = "A-1,Keyboard,1000,10abc";
+
+    MT_ASSERT_INT_EQ(US_ERR_FORMAT,
+        us_parse_product_line(
+            (const uint8_t *)line,
+            strlen(line), &product));
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -552,5 +597,8 @@ int main(void) {
     MT_RUN(test_files_export_failure);
     MT_RUN(test_files_parse_valid);
     MT_RUN(test_files_export_comma);
+    MT_RUN(test_files_backup_regular);
+    MT_RUN(test_files_parse_long_input);
+    MT_RUN(test_files_parse_invalid);
     return MT_RESULT();
 }
