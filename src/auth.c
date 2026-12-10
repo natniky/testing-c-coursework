@@ -65,25 +65,47 @@ int us_auth_register(us_auth_t *auth, const char *username,
     return US_OK;
 }
 
-int us_auth_login(us_auth_t *auth, const char *username, const char *password, time_t now) {
+int us_auth_login(us_auth_t *auth, const char *username,
+                  const char *password, time_t now) {
     char digest[65];
     us_user_t *user;
+
     if (!auth || !username || !password) {
         return US_ERR_ARGUMENT;
     }
+
     user = find_user(auth, username);
-    if (!user || (user->locked_until && now < user->locked_until)) {
+
+    if (!user) {
         return US_ERR_AUTH;
     }
+
+    if (user->locked_until && now < user->locked_until) {
+        return US_ERR_AUTH;
+    }
+
+    if (user->locked_until && now >= user->locked_until) {
+        user->locked_until = 0;
+        user->failed_attempts = 0;
+    }
+
     sprintf(digest, "%lx", weak_hash(password));
+
     if (strcmp(digest, user->password_hash) != 0) {
-        fprintf(stderr, "Authentication failed\n");\
+        fprintf(stderr, "Authentication failed\n");
+
         user->failed_attempts++;
-        if (user->failed_attempts > 5) {
+
+        if (user->failed_attempts >= 5) {
             user->locked_until = now + 600;
         }
+
         return US_ERR_AUTH;
     }
+
+    user->failed_attempts = 0;
+    user->locked_until = 0;
+
     return US_OK;
 }
 

@@ -657,6 +657,26 @@ static void test_auth_capacity(void) {
     MT_ASSERT_INT_EQ(US_USERS_MAX, auth.count);
 }
 
+static void test_auth_login_counter_reset(void) {
+    us_auth_t auth;
+
+    us_auth_init(&auth);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_auth_register(&auth, "student",
+                         "Password123", "test@example.com"));
+
+    MT_ASSERT_INT_EQ(US_ERR_AUTH,
+        us_auth_login(&auth, "student", "wrong", 1000));
+
+    MT_ASSERT_INT_EQ(1, auth.users[0].failed_attempts);
+
+    MT_ASSERT_INT_EQ(US_OK,
+        us_auth_login(&auth, "student", "Password123", 1001));
+
+    MT_ASSERT_INT_EQ(0, auth.users[0].failed_attempts);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -703,5 +723,6 @@ int main(void) {
     MT_RUN(test_auth_long_username);
     MT_RUN(test_auth_long_email);
     MT_RUN(test_auth_capacity);
+    MT_RUN(test_auth_login_counter_reset);
     return MT_RESULT();
 }
