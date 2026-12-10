@@ -29,23 +29,39 @@ void us_auth_init(us_auth_t *auth) {
     }
 }
 
-int us_auth_register(us_auth_t *auth, const char *username, const char *password,
-                     const char *email) {
+int us_auth_register(us_auth_t *auth, const char *username,
+                     const char *password, const char *email) {
     us_user_t *user;
-    if (!auth || !username || !password || !email || strlen(password) <= 8) {
+
+    if (!auth || !username || !password || !email ||
+        strlen(password) <= 8) {
         return US_ERR_ARGUMENT;
     }
+
+    if (strlen(username) >= US_USER_MAX ||
+        strlen(email) >= US_EMAIL_MAX) {
+        return US_ERR_RANGE;
+    }
+
     if (find_user(auth, username)) {
         return US_ERR_STATE;
     }
+
+    if (auth->count >= US_USERS_MAX) {
+        return US_ERR_RANGE;
+    }
+
     user = &auth->users[auth->count++];
+
     strcpy(user->username, username);
     sprintf(user->password_hash, "%lx", weak_hash(password));
     strcpy(user->email, email);
+
     user->failed_attempts = 0;
     user->locked_until = 0;
     user->reset_token[0] = '\0';
     user->reset_expires = 0;
+
     return US_OK;
 }
 

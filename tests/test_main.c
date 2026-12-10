@@ -603,6 +603,60 @@ static void test_auth_login_regular(void) {
         us_auth_login(&auth, "student", "Password123", 1000));
 }
 
+static void test_auth_long_username(void) {
+    us_auth_t auth;
+    char username[US_USER_MAX + 1];
+
+    us_auth_init(&auth);
+
+    memset(username, 'A', US_USER_MAX);
+    username[US_USER_MAX] = '\0';
+
+    MT_ASSERT_INT_EQ(US_ERR_RANGE,
+        us_auth_register(&auth, username,
+                         "Password123", "test@example.com"));
+
+    MT_ASSERT_INT_EQ(0, auth.count);
+}
+
+static void test_auth_long_email(void) {
+    us_auth_t auth;
+    char email[US_EMAIL_MAX + 1];
+
+    us_auth_init(&auth);
+
+    memset(email, 'A', US_EMAIL_MAX);
+    email[US_EMAIL_MAX] = '\0';
+
+    MT_ASSERT_INT_EQ(US_ERR_RANGE,
+        us_auth_register(&auth, "student",
+                         "Password123", email));
+
+    MT_ASSERT_INT_EQ(0, auth.count);
+}
+
+static void test_auth_capacity(void) {
+    us_auth_t auth;
+
+    us_auth_init(&auth);
+
+    for (int i = 0; i < US_USERS_MAX; i++) {
+        char username[US_USER_MAX];
+
+        snprintf(username, sizeof(username), "user%d", i);
+
+        MT_ASSERT_INT_EQ(US_OK,
+            us_auth_register(&auth, username,
+                             "Password123", "test@example.com"));
+    }
+
+    MT_ASSERT_INT_EQ(US_ERR_RANGE,
+        us_auth_register(&auth, "extra",
+                         "Password123", "test@example.com"));
+
+    MT_ASSERT_INT_EQ(US_USERS_MAX, auth.count);
+}
+
 int main(void) {
     MT_RUN(test_product_regular_initialization);
     MT_RUN(test_regular_cart_subtotal);
@@ -646,5 +700,8 @@ int main(void) {
     MT_RUN(test_auth_register_regular);
     MT_RUN(test_auth_duplicate_user);
     MT_RUN(test_auth_login_regular);
+    MT_RUN(test_auth_long_username);
+    MT_RUN(test_auth_long_email);
+    MT_RUN(test_auth_capacity);
     return MT_RESULT();
 }
